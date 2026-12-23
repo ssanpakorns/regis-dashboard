@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>สถิติรับสมัครนักศึกษา รายจังหวัด</title>
+<title>ข้อมูลการรับสมัคร รอบที่ 1 (Portfolio) จำแนกรายจังหวัด</title>
 <meta name="claude:search" content="แดชบอร์ดสถิติการรับสมัครและผลคัดเลือกนักศึกษา แยกตามคณะด้วยสี คณะพยาบาลศาสตร์สีแดง คณะสาธารณสุขศาสตร์และสหเวชศาสตร์ (ปริญญาตรีและ ปวส.) สีม่วง แสดงเป็นแผนที่ประเทศไทย 77 จังหวัด กดเลือกจังหวัดเพื่อดูโควตา ผู้สมัคร ตัวจริง สำรอง และอัตราผ่าน มีเฉพาะยอดรวม Interactive Thailand province map, choropleth dashboard of nursing and allied health admissions counts by faculty.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Mitr:wght@500;600&display=swap">
@@ -16,6 +16,7 @@ body{--m:var(--all);--bg:#e8faf8;--line:#cfe8ea;--g1:#35d6cf;--g2:#22bfe0}
 body[data-v=nurse]{--m:var(--nurse);--bg:#fff1f1;--line:#f6d6d8;--g1:#ff9a86;--g2:#ff7488}
 body[data-v=health]{--m:var(--health);--bg:#f5f0ff;--line:#e2d6fa;--g1:#c6a8ff;--g2:#ab92ff}
 body.noq .qt,body[data-v=health].noq .qm{display:none!important}
+body[data-v=health] .nh{display:none!important}
 body:not([data-v=all]) .va,body:not([data-v=nurse]) .vn,body:not([data-v=health]) .vh,body[data-v=all] .vf{display:none!important}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai","Noto Sans Thai","Leelawadee UI",Thonburi,Tahoma,sans-serif;overflow-x:clip}
@@ -23,9 +24,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex San
 .top{position:relative;overflow:hidden;background:linear-gradient(100deg,var(--g1),var(--g2));padding:clamp(24px,3.4vw,40px) max(16px,3vw) 76px}
 .top>div{position:relative;max-width:1240px;margin:0 auto;padding:0 max(0px,0vw)}
 .top svg{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none}
-@media(max-width:1000px){.top svg{right:-90px;height:210px}.bits{display:none}}
+@media(max-width:1180px){.top svg{right:-90px;height:210px}.bits{display:none}}
 main{position:relative;max-width:calc(1240px + 6vw);margin:-52px auto 0;padding:0 max(16px,3vw) 36px;display:flex;flex-direction:column;gap:16px}
-h1{font-family:var(--disp);font-size:clamp(27px,3.8vw,42px);font-weight:600;line-height:1.3;margin:0 0 6px;text-wrap:balance}
+h1{font-family:var(--disp);font-size:clamp(25px,3.2vw,38px);font-weight:600;line-height:1.3;margin:0 0 6px;text-wrap:balance}
 h2{font-family:var(--disp);font-size:19px;font-weight:500;line-height:1.4;margin:0}
 .lede{margin:0;max-width:min(74ch,100%);text-wrap:pretty}.lede b{color:var(--ink);font-weight:600}
 .lede b,td,.tiles dd,.tip,.keys{font-variant-numeric:tabular-nums}
@@ -52,10 +53,10 @@ button{font:inherit;color:inherit;cursor:pointer}button.b:hover,select:hover{bor
 <circle cx="452" cy="52" r="104" fill="#ffd338"/><g class="bits"><circle cx="330" cy="214" r="46" fill="#ffffff" opacity=".55"/>
 <path d="M352 66h26v-26h26v26h26v26h-26v26h-26v-26h-26z" fill="#ffffff"/>
 <path d="M432 150h20v-20h20v20h20v20h-20v20h-20v-20h-20z" fill="#fff" opacity=".8"/>
-<circle cx="290" cy="56" r="11" fill="#ff8a1f"/><circle cx="396" cy="172" r="9" fill="#ffd338"/><circle cx="262" cy="150" r="7" fill="#fff"/></g>
+<circle cx="312" cy="28" r="10" fill="#ff8a1f"/><circle cx="396" cy="172" r="9" fill="#ffd338"/><circle cx="262" cy="150" r="7" fill="#fff"/></g>
 </svg>
 <div>
-<h1>สถิติรับสมัครนักศึกษา รายจังหวัด</h1>
+<h1>ข้อมูลการรับสมัคร รอบที่ 1 (Portfolio) จำแนกรายจังหวัด</h1>
 <p class="lede" id="lede"></p>
 </div>
 </header>
@@ -98,7 +99,7 @@ button{font:inherit;color:inherit;cursor:pointer}button.b:hover,select:hover{bor
 .tip b{display:block;font-weight:600}.tip div{display:flex;justify-content:space-between;gap:16px;color:var(--muted)}
 .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:10px;margin:12px 0 12px}
-.tiles div{background:color-mix(in oklab,var(--m) var(--p,10%),#fff);border-radius:16px;padding:10px 12px}
+.tiles div{background:color-mix(in oklab,var(--m) var(--p,10%),#fff);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between}
 .tiles dt{font-size:14px;display:flex;align-items:center;gap:6px}
 .tiles dd{margin:0;font-family:var(--disp);font-size:28px;font-weight:600;line-height:1.35}
 .d{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
@@ -112,7 +113,7 @@ button{font:inherit;color:inherit;cursor:pointer}button.b:hover,select:hover{bor
 <div class="seg" role="group" aria-label="ค่าที่ใช้ระบายสีแผนที่">
 <button type="button" class="va" data-m="fac" aria-pressed="false">แยกคณะ</button>
 <button type="button" data-m="n" aria-pressed="false">ผู้สมัคร</button>
-<button type="button" class="vn" data-m="q" aria-pressed="false">โควตา</button>
+<button type="button" class="nh" data-m="q" aria-pressed="false"><span class="vn">โควตา</span><span class="va">โควตาพยาบาล</span></button>
 <button type="button" data-m="a" aria-pressed="false">ผ่านคัดเลือก (ตัวจริง)</button>
 <button type="button" data-m="pct" aria-pressed="false">อัตราผ่าน</button>
 </div>
@@ -124,7 +125,7 @@ button{font:inherit;color:inherit;cursor:pointer}button.b:hover,select:hover{bor
 <section class="card" id="scope" aria-live="polite">
 <div class="hd"><h2 id="scope-name">ทั้งประเทศ</h2><p class="small" id="rank" hidden></p></div>
 <dl class="tiles">
-<div class="qt"><dt>โควตา</dt><dd data-s="q">—</dd></div>
+<div class="qt"><dt id="q-label">โควตา</dt><dd data-s="q">—</dd></div>
 <div style="--p:26%"><dt>ผู้สมัคร</dt><dd data-s="n">—</dd></div>
 <div><dt><i class="d a"></i>ตัวจริง</dt><dd data-s="a">—</dd></div>
 <div><dt><i class="d r"></i>สำรอง</dt><dd data-s="r">—</dd></div>
@@ -161,6 +162,7 @@ body[data-v=nurse] .sum,body.onelv .sum,body.onelv .lvc,body[data-v=all] .one,bo
 </section>
 <style>
 .fill{flex:1 1 0;min-height:320px;display:flex;flex-direction:column}
+body[data-v=all] .fill{min-height:430px}
 .box{flex:1 1 0;min-height:0;overflow:auto;margin-top:8px}
 @media(max-width:860px){.fill{flex:none}.box{flex:none;max-height:520px}}
 .box th{position:sticky;top:0;background:var(--card);padding:0}
@@ -176,7 +178,7 @@ details{font-size:14px;color:var(--muted)}summary{cursor:pointer}details ul{marg
 <section class="card fill" aria-labelledby="th"><h2 id="th">ทุกจังหวัด</h2>
 <div class="box"><table><thead><tr>
 <th><button type="button" data-k="name">จังหวัด</button></th>
-<th class="k vn"><button type="button" data-k="q">โควตา</button></th>
+<th class="k nh"><button type="button" data-k="q"><span class="vn">โควตา</span><span class="va">โควตา<br>พยาบาล</span></button></th>
 <th class="k va"><button type="button" data-k="nurse"><i class="d dn"></i>พยาบาล</button></th>
 <th class="k va"><button type="button" data-k="health"><i class="d dh"></i>สาธารณสุขฯ</button></th>
 <th class="k vh lvc"><button type="button" data-k="bach">ป.ตรี</button></th>
@@ -187,7 +189,8 @@ details{font-size:14px;color:var(--muted)}summary{cursor:pointer}details ul{marg
 <th class="k"><button type="button" data-k="f">ไม่ผ่าน</button></th>
 <th class="k"><button type="button" data-k="pct">อัตราผ่าน</button></th>
 </tr></thead><tbody id="rows"></tbody></table></div>
-<p class="small vn" id="nurse-note" style="margin-top:10px"></p></section>
+<p class="small vn" id="nurse-note" style="margin-top:10px"></p>
+<p class="small va" id="all-note" style="margin-top:10px"></p></section>
 </div>
 </div>
 
@@ -240,7 +243,7 @@ const MAP = {"w":1000,"h":1844,"inset":{"x":560,"y":1165,"w":440,"h":564.3,"src"
   // DATA.nquota: [จังหวัด, วิทยาลัย, โควตา, โครงการ] ของคณะพยาบาลศาสตร์
   // DATA.hquota: [หลักสูตร, วิทยาลัย, โควตา, โครงการ หรือ -1 เมื่อไม่ได้แยกตามโครงการ] ของคณะสาธารณสุขฯ
   // DATA.rows: [จังหวัด, โครงการ, วิทยาลัย, ตัวจริง, สำรอง, ไม่ผ่าน, หลักสูตร] ชี้ตำแหน่งในรายชื่อ
-  const FAC = {nurse: {name: 'คณะพยาบาลศาสตร์', color: 'var(--nurse)'}, health: {name: 'คณะสาธารณสุขศาสตร์และสหเวชศาสตร์', color: 'var(--health)'}};
+  const FAC = {nurse: {name: 'คณะพยาบาลศาสตร์', color: 'var(--nurse)'}, health: {name: 'คณะสาธารณสุขศาสตร์และสห\u2060เวชศาสตร์', color: 'var(--health)'}};
   const HASH = {all: 'all', nurse: 'nursing', health: 'health'};
   const $ = (id) => document.getElementById(id);
   const all = (q) => [...document.querySelectorAll(q)];
@@ -348,7 +351,7 @@ const MAP = {"w":1000,"h":1844,"inset":{"x":560,"y":1165,"w":440,"h":564.3,"src"
       hov1.setAttribute('d', p.d);
       hov2.setAttribute('d', p.i ?? '');
       const line = (k, v) => { const r = el('div'); r.append(el('span', '', k), el('span', '', v)); return r; };
-      tip.replaceChildren(el('b', '', p.n), ...(st.view === 'nurse' ? [line('โควตา', num(d.q))] : st.view === 'all' ? [line('คณะพยาบาลฯ', num(d.nurse)), line('คณะสาธารณสุขฯ', num(d.health))] : st.level ? [] : [line('ปริญญาตรี', num(d.bach)), line('ปวส.', num(d.voc))]), line(st.view === 'nurse' || st.level ? 'ผู้สมัคร' : 'ผู้สมัครรวม', num(d.n)), line('ตัวจริง', num(d.a)), line('สำรอง', num(d.r)), line('ไม่ผ่าน', num(d.f)), line('อัตราผ่าน', pct(d.pct)));
+      tip.replaceChildren(el('b', '', p.n), ...(st.view === 'nurse' ? [line('โควตา', num(d.q))] : st.view === 'all' ? [line('โควตาพยาบาล', num(d.q)), line('คณะพยาบาลฯ', num(d.nurse)), line('คณะสาธารณสุขฯ', num(d.health))] : st.level ? [] : [line('ปริญญาตรี', num(d.bach)), line('ปวส.', num(d.voc))]), line(st.view === 'nurse' || st.level ? 'ผู้สมัคร' : 'ผู้สมัครรวม', num(d.n)), line('ตัวจริง', num(d.a)), line('สำรอง', num(d.r)), line('ไม่ผ่าน', num(d.f)), line('อัตราผ่าน', pct(d.pct)));
       tip.hidden = false;
       const b = box.getBoundingClientRect();
       tip.style.left = Math.max(0, Math.min(b.width - tip.offsetWidth, ev.clientX - b.left + 14)) + 'px';
@@ -437,7 +440,7 @@ const MAP = {"w":1000,"h":1844,"inset":{"x":560,"y":1165,"w":440,"h":564.3,"src"
       b.type = 'button';
       td.append(b);
       if (d.name === st.province) tr.setAttribute('aria-current', 'true');
-      tr.append(td, ...[[num(d.q), ' vn'], [num(d.nurse), ' va'], [num(d.health), ' va'], [num(d.bach), ' vh lvc'], [num(d.voc), ' vh lvc'], [num(d.n), ''], [num(d.a), ''], [num(d.r), ''], [num(d.f), ''], [pct(d.pct), '']].map(([v, c]) => el('td', 'k' + c, v)));
+      tr.append(td, ...[[num(d.q), ' nh'], [num(d.nurse), ' va'], [num(d.health), ' va'], [num(d.bach), ' vh lvc'], [num(d.voc), ' vh lvc'], [num(d.n), ''], [num(d.a), ''], [num(d.r), ''], [num(d.f), ''], [pct(d.pct), '']].map(([v, c]) => el('td', 'k' + c, v)));
       tr.addEventListener('click', () => { choose(d.name); scrollTo($('scope')); });
       return tr;
     }));
@@ -453,7 +456,7 @@ const MAP = {"w":1000,"h":1844,"inset":{"x":560,"y":1165,"w":440,"h":564.3,"src"
     const rows = provinces(), fac = st.metric === 'fac', bins = fac ? null : makeBins(rows, st.metric);
     document.body.dataset.v = st.view;
     document.body.classList.toggle('onelv', !!st.level);
-    document.body.classList.toggle('noq', st.view !== 'nurse' && !!st.province);
+    document.body.classList.toggle('noq', st.view === 'health' && !!st.province);
     all('.qhead').forEach((e) => { e.textContent = st.view === 'health' && st.province ? 'โควตาทั้งประเทศ' : 'โควตา'; });
     all('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === st.view));
     all('[data-m]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === st.metric));
@@ -470,7 +473,10 @@ const MAP = {"w":1000,"h":1844,"inset":{"x":560,"y":1165,"w":440,"h":564.3,"src"
       : [el('span', '', st.metric === 'pct' ? 'ร้อยละของผู้สมัคร' : 'คน'), ...(bins.zero ? [key(ZERO, '0')] : []), ...bins.labels.map((t, i) => key(shade(i, bins.n), t))]));
 
     const mine = quotaOf(st.province), hq = healthQuota(st);
-    const scopeQ = st.view === 'nurse' ? seats(mine) : st.province ? null : st.view === 'health' ? seats(hq) : seats(mine) + seats(hq);
+    const scopeQ = st.view === 'nurse' ? seats(mine) : st.view === 'health' ? (st.province ? null : seats(hq)) : seats(mine) + (st.province ? 0 : seats(hq));
+    // หน้ารวม เมื่อเลือกจังหวัด มีเฉพาะโควตาพยาบาลที่แบ่งตามจังหวัด
+    const nurseOnly = st.view === 'all' && !!st.province;
+    $('q-label').textContent = nurseOnly ? 'โควตาพยาบาล' : 'โควตา';
     const scope = {...total(inProvince(inProject())), q: scopeQ}, country = total(inProject());
     all('[data-s]').forEach((e) => { const v = scope[e.dataset.s]; e.textContent = e.dataset.s === 'pct' ? pct(v) : num(v); });
     $('scope-name').textContent = (!st.province ? 'ทั้งประเทศ' : st.province === 'กรุงเทพมหานคร' ? st.province : 'จังหวัด' + st.province) + (st.program ? ' · ' + st.program : st.level ? ' · ' + LEVEL[st.level] : '') + (st.project ? ' · ' + projectName(st.project) : '');
@@ -486,13 +492,13 @@ const MAP = {"w":1000,"h":1844,"inset":{"x":560,"y":1165,"w":440,"h":564.3,"src"
     const from = units.map((x) => `${area(x[3])} ที่ ${DATA.colleges[x[1]][0]} ${num(x[2])} คน${x[4] ? ' (ไม่มีทุนสนับสนุน)' : ''}`);
     const poolOnly = st.view === 'health' && st.project && pooled.has(st.project);
     const unit = st.view === 'nurse' || st.level ? ['ผู้สมัคร', 'คน'] : ['ใบสมัคร', 'ใบ'];
-    const ratio = poolOnly || !scope.q ? '' : `${unit[0]} ${(scope.n / scope.q).toFixed(1)} ${unit[1]}ต่อโควตา 1 คน`;
+    const ratio = poolOnly || nurseOnly || !scope.q ? '' : `${unit[0]} ${(scope.n / scope.q).toFixed(1)} ${unit[1]}ต่อโควตา 1 คน`;
     const lv = (l) => num(seats(hq.filter((x) => DATA.programs[x[0]][2] === l)));
     const say = (...t) => t.filter(Boolean).join(' · ');
     $('quota-by').textContent = {
       nurse: () => say(st.project ? '' : 'โควตา: ' + (st.province ? from : parts).join(' · '), ratio),
       health: () => (st.province ? 'โควตาของคณะนี้กำหนดตามวิทยาลัยและหลักสูตร ไม่ได้แบ่งตามจังหวัดของผู้สมัคร' : say(st.level || st.program || st.project ? '' : `โควตา: ปริญญาตรี ${lv('bach')} คน · ปวส. ${lv('voc')} คน`, ratio)),
-      all: () => (st.province ? 'โควตารายจังหวัดมีเฉพาะคณะพยาบาลศาสตร์ ส่วนคณะสาธารณสุขฯ กำหนดตามวิทยาลัยและหลักสูตร' : say(`โควตา: คณะพยาบาลศาสตร์ ${num(seats(mine))} คน · คณะสาธารณสุขฯ ${num(seats(hq))} คน`, ratio)),
+      all: () => (st.province ? 'คณะสาธารณสุขฯ กำหนดโควตาตามวิทยาลัยและหลักสูตร ไม่ได้แบ่งตามจังหวัด' : say(`โควตา: คณะพยาบาลศาสตร์ ${num(seats(mine))} คน · คณะสาธารณสุขฯ ${num(seats(hq))} คน`, ratio)),
     }[st.view]();
     // เลือกจังหวัดในคณะพยาบาล: ตารางโครงการแสดงวิทยาลัยแล้ว จึงไม่ต้องมีตารางวิทยาลัยซ้ำ
     const byQuota = st.view === 'nurse' && !!st.province;
@@ -562,14 +568,15 @@ const MAP = {"w":1000,"h":1844,"inset":{"x":560,"y":1165,"w":440,"h":564.3,"src"
       return {...d, q: DATA.colleges[i][1] === 'nurse' ? seats(mine.filter((x) => x[1] === i)) : st.view === 'all' && st.province ? null : seats(hq.filter((x) => x[1] === i)), color: st.view === 'all' ? FAC[DATA.colleges[i][1]].color : null};
     });
     breakdown('colleges', st.more ? colleges : colleges.slice(0, 10), {quota: 'qc'});
+    $('all-note').textContent = `โควตาทั้งหมด ${num(seats(DATA.nquota) + seats(DATA.hquota))} คน ในตารางนี้แสดงเฉพาะพยาบาล ${num(seats(DATA.nquota))} คน ส่วนคณะสาธารณสุขฯ อีก ${num(seats(DATA.hquota))} คน กำหนดตามวิทยาลัยและหลักสูตร ไม่ได้แบ่งตามจังหวัด`;
     const t = total(inView()), top = [...group(inView(), 0, DATA.provinces)].sort(order), B = (v) => el('b', '', v);
     const lede = {
-      all: () => ['ปีการศึกษา 2570 รอบที่ 1 เปิดรับตามโควตารวม ', B(num(seats(DATA.nquota) + seats(DATA.hquota))), ' คน มีใบสมัคร ', B(num(t.n)), ' ใบ เป็นคณะพยาบาลศาสตร์ ', B(num(total(DATA.rows.filter((x) => facOf(x) === 'nurse')).n)), ' ใบ และคณะสาธารณสุขศาสตร์และสหเวชศาสตร์ ', B(num(total(DATA.rows.filter((x) => facOf(x) === 'health')).n)), ' ใบ ได้ตัวจริง ', B(num(t.a)), ' ใบ และสำรอง ', B(num(t.r)), ' ใบ'],
-      nurse: () => ['ปีการศึกษา 2570 รอบที่ 1 (Portfolio) เปิดรับตามโควตา ', B(num(seats(DATA.nquota))), ' คน มีผู้สมัคร ', B(num(t.n)), ' คน จาก ', B(top.length), ' จังหวัด ผ่านการคัดเลือกเป็นตัวจริง ', B(num(t.a)), ' คน และเป็นสำรอง ', B(num(t.r)), ' คน จังหวัดที่มีผู้สมัครมากที่สุดคือ ', B(`${top[0].name} ${num(top[0].n)}`), ' คน'],
+      all: () => ['ปีการศึกษา 2570 เปิดรับตามโควตารวม ', B(num(seats(DATA.nquota) + seats(DATA.hquota))), ' คน มีใบสมัคร ', B(num(t.n)), ' ใบ เป็นคณะพยาบาลศาสตร์ ', B(num(total(DATA.rows.filter((x) => facOf(x) === 'nurse')).n)), ' ใบ และคณะสาธารณสุขศาสตร์และสหเวชศาสตร์ ', B(num(total(DATA.rows.filter((x) => facOf(x) === 'health')).n)), ' ใบ ได้ตัวจริง ', B(num(t.a)), ' ใบ และสำรอง ', B(num(t.r)), ' ใบ'],
+      nurse: () => ['ปีการศึกษา 2570 เปิดรับตามโควตา ', B(num(seats(DATA.nquota))), ' คน มีผู้สมัคร ', B(num(t.n)), ' คน จาก ', B(top.length), ' จังหวัด ผ่านการคัดเลือกเป็นตัวจริง ', B(num(t.a)), ' คน และเป็นสำรอง ', B(num(t.r)), ' คน จังหวัดที่มีผู้สมัครมากที่สุดคือ ', B(`${top[0].name} ${num(top[0].n)}`), ' คน'],
       health: () => {
         const count = (l) => DATA.programs.filter((p) => p[1] === 'health' && p[2] === l).length, unit = st.level ? ' คน' : ' ใบ', allQ = (l) => seats(DATA.hquota.filter((x) => DATA.programs[x[0]][2] === l));
-        const head = st.level ? [`ปีการศึกษา 2570 รอบที่ 1 ${st.level === 'voc' ? '(ไม่เข้าร่วมระบบ TCAS) ระดับ ปวส.' : '(Portfolio) ระดับปริญญาตรี'} ${count(st.level)} สาขา เปิดรับตามโควตา `, B(num(allQ(st.level))), ' คน มีผู้สมัคร ', B(num(t.n)), ' คน']
-          : ['ปีการศึกษา 2570 รอบที่ 1 เปิดรับตามโควตา ', B(num(seats(DATA.hquota))), ' คน มีใบสมัคร ', B(num(t.n)), ' ใบ เป็นปริญญาตรี ', B(num(levels(inView())[0].n)), ' ใบ และ ปวส. ', B(num(levels(inView())[1].n)), ' ใบ'];
+        const head = st.level ? [`ปีการศึกษา 2570 ${st.level === 'voc' ? 'ระดับ ปวส. (ไม่เข้าร่วมระบบ TCAS)' : 'ระดับปริญญาตรี'} ${count(st.level)} สาขา เปิดรับตามโควตา `, B(num(allQ(st.level))), ' คน มีผู้สมัคร ', B(num(t.n)), ' คน']
+          : ['ปีการศึกษา 2570 เปิดรับตามโควตา ', B(num(seats(DATA.hquota))), ' คน มีใบสมัคร ', B(num(t.n)), ' ใบ เป็นปริญญาตรี ', B(num(levels(inView())[0].n)), ' ใบ และ ปวส. ', B(num(levels(inView())[1].n)), ' ใบ'];
         return [...head, ' จาก ', B(top.length), ' จังหวัด ได้ตัวจริง ', B(num(t.a)), unit, ' และสำรอง ', B(num(t.r)), unit, ' จังหวัดที่มีมากที่สุดคือ ', B(`${top[0].name} ${num(top[0].n)}`), unit];
       },
     };
