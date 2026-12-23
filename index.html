@@ -6,26 +6,32 @@
 <title>สถิติรับสมัครนักศึกษาพยาบาล รายจังหวัด</title>
 <meta name="claude:search" content="แดชบอร์ดสถิติการรับสมัครและผลคัดเลือกนักศึกษาพยาบาล แสดงเป็นแผนที่ประเทศไทย 77 จังหวัด กดเลือกจังหวัดเพื่อดูโควตา จำนวนผู้สมัคร ตัวจริง สำรอง ไม่ผ่าน และอัตราผ่าน แยกตามโครงการและวิทยาลัย มีเฉพาะยอดรวม Interactive Thailand province map, choropleth dashboard of nursing admissions quotas and counts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Mitr:wght@500;600&display=swap">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#f6f7f9,#14171c);--card:light-dark(#ffffff,#1d2127);--ink:light-dark(#171a1f,#f1f3f6);--muted:light-dark(#5a626d,#a5adb8);
---line:light-dark(#dfe3e8,#343a43);--c1:light-dark(#257de0,#338ced);--c2:light-dark(#f47230,#e76624);--c3:light-dark(#bcc3cb,#5d6570)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--bg:#e8faf8;--card:#ffffff;--ink:#0b2e3a;--muted:#48646e;--line:#cfe8ea;
+--sea:#1fc8c8;--sun:#ffd338;--pink:#ff6fa8;
+/* สีประจำตัวเลข: โควตา ผู้สมัคร ตัวจริง สำรอง ไม่ผ่าน อัตราผ่าน */
+--q:#8a4df0;--n:#0a84f0;--c1:#00a98a;--c2:#ff8a1f;--c3:#b9c3cf;--pct:#ee3d86;--m:var(--n);
+--disp:Mitr,"IBM Plex Sans Thai","Noto Sans Thai","Leelawadee UI",Thonburi,Tahoma,sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai","Noto Sans Thai","Leelawadee UI",Thonburi,Tahoma,sans-serif;overflow-x:clip}
 [hidden]{display:none!important}
-main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) max(16px,3vw);display:flex;flex-direction:column;gap:16px}
-h1{font-size:clamp(26px,3.6vw,38px);font-weight:600;line-height:1.3;margin:0 0 6px;text-wrap:balance}
-h2{font-size:18px;font-weight:600;line-height:1.4;margin:0}
-.lede{margin:0;max-width:100ch;text-wrap:pretty;color:var(--muted)}.lede b{color:var(--ink);font-weight:600}
+.top{position:relative;overflow:hidden;background:linear-gradient(100deg,#35d6cf,#22bfe0);padding:clamp(24px,3.4vw,40px) max(16px,3vw) 76px}
+.top>div{position:relative;max-width:1240px;margin:0 auto;padding:0 max(0px,0vw)}
+.top svg{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none}
+@media(max-width:1000px){.top svg{right:-90px;height:210px}.bits{display:none}}
+main{position:relative;max-width:calc(1240px + 6vw);margin:-52px auto 0;padding:0 max(16px,3vw) 36px;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--disp);font-size:clamp(27px,3.8vw,42px);font-weight:600;line-height:1.3;margin:0 0 6px;text-wrap:balance}
+h2{font-family:var(--disp);font-size:19px;font-weight:500;line-height:1.4;margin:0}
+.lede{margin:0;max-width:min(74ch,100%);text-wrap:pretty}.lede b{color:var(--ink);font-weight:600}
 .lede b,td,.tiles dd,.tip,.keys{font-variant-numeric:tabular-nums}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 6px 22px rgb(10 120 140/.1)}
 .small{font-size:13px;color:var(--muted);margin:0}
-.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;background:var(--card);border-radius:20px;padding:14px 20px;box-shadow:0 6px 22px rgb(10 120 140/.1)}
 .bar label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
-select,button.b{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;min-height:44px;padding:6px 14px}
-button{font:inherit;color:inherit;cursor:pointer}button.b:hover,select:hover{border-color:var(--muted)}
+select,button.b{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;min-height:44px;padding:6px 14px}
+button{font:inherit;color:inherit;cursor:pointer}button.b:hover,select:hover{border-color:var(--sea)}#clear{background:var(--sun);border-color:var(--sun);font-weight:500}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .grid{display:grid;grid-template-columns:minmax(330px,5fr) minmax(0,8fr);gap:16px;align-items:stretch}
 .side{display:flex;flex-direction:column;gap:16px}
@@ -34,11 +40,20 @@ button{font:inherit;color:inherit;cursor:pointer}button.b:hover,select:hover{bor
 </style>
 </head>
 <body>
-<main>
-<header>
+<header class="top">
+<svg viewBox="0 0 520 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<circle cx="452" cy="52" r="104" fill="#ffd338"/><g class="bits"><circle cx="330" cy="214" r="46" fill="#ffffff" opacity=".55"/>
+<path d="M352 66h26v-26h26v26h26v26h-26v26h-26v-26h-26z" fill="#ffffff"/>
+<path d="M432 150h20v-20h20v20h20v20h-20v20h-20v-20h-20z" fill="#ff6fa8"/>
+<circle cx="290" cy="56" r="11" fill="#ff8a1f"/><circle cx="396" cy="172" r="9" fill="#8a4df0"/><circle cx="262" cy="150" r="7" fill="#ff6fa8"/></g>
+</svg>
+<div>
 <h1>สถิติรับสมัครนักศึกษาพยาบาล รายจังหวัด</h1>
 <p class="lede">ปีการศึกษา 2570 รอบที่ 1 (Portfolio) เปิดรับตามโควตา <b data-o="q">—</b> คน มีผู้สมัคร <b data-o="n">—</b> คน จาก <b data-o="p">—</b> จังหวัด ผ่านการคัดเลือกเป็นตัวจริง <b data-o="a">—</b> คน และเป็นสำรอง <b data-o="r">—</b> คน จังหวัดที่มีผู้สมัครมากที่สุดคือ <b data-o="top">—</b> คน</p>
+</div>
 </header>
+
+<main>
 
 <div class="bar">
 <label>จังหวัด<select id="province"><option value="">ทั้งประเทศ</option></select></label>
@@ -48,23 +63,26 @@ button{font:inherit;color:inherit;cursor:pointer}button.b:hover,select:hover{bor
 
 <style>
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.seg button{background:none;border:1px solid var(--line);border-radius:9px;font-size:14px;padding:4px 12px;min-height:36px}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.seg button{background:color-mix(in oklab,var(--b) 12%,#fff);border:0;border-radius:99px;font-size:14px;font-weight:500;padding:4px 14px;min-height:38px}
+.seg button:hover{background:color-mix(in oklab,var(--b) 24%,#fff)}
+.seg button[aria-pressed=true]{background:color-mix(in oklab,var(--b) 84%,#002);color:#fff}
+[data-m=n]{--b:var(--n)}[data-m=q]{--b:var(--q)}[data-m=a]{--b:var(--c1)}[data-m=pct]{--b:var(--pct)}
 .keys{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted);min-height:1.6em}
 .keys span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.keys i{width:14px;height:12px;border-radius:3px}
+.keys i{width:14px;height:14px;border-radius:5px}
 #map{position:relative;margin-top:8px}
 #map svg{display:block;width:100%;max-width:470px;margin:0 auto;overflow:visible}
 .pv{stroke:var(--card);stroke-width:.9;vector-effect:non-scaling-stroke;cursor:pointer}
 .fr{fill:none;stroke:var(--muted);stroke-width:.8;vector-effect:non-scaling-stroke;pointer-events:none}
 .ol{fill:none;stroke:var(--ink);stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
 .lb{fill:var(--ink);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--card);stroke-linejoin:round;font-weight:500}
-.tip{position:absolute;z-index:5;pointer-events:none;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 20px rgb(0 0 0/.16);border-radius:9px;padding:8px 12px;font-size:13px;min-width:158px}
+.tip{position:absolute;z-index:5;pointer-events:none;background:var(--card);border:2px solid var(--m);box-shadow:0 8px 24px rgb(10 80 100/.2);border-radius:14px;padding:8px 12px;font-size:13px;min-width:158px}
 .tip b{display:block;font-weight:600}.tip div{display:flex;justify-content:space-between;gap:16px;color:var(--muted)}
 .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:12px;margin:12px 0 8px}
-.tiles dt{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px}
-.tiles dd{margin:0;font-size:30px;font-weight:600;line-height:1.3}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:10px;margin:12px 0 12px}
+.tiles div{background:color-mix(in oklab,var(--b) 16%,#fff);border-radius:16px;padding:10px 12px}
+.tiles dt{font-size:14px;display:flex;align-items:center;gap:6px}
+.tiles dd{margin:0;font-family:var(--disp);font-size:28px;font-weight:600;line-height:1.35}
 .d{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
 .a{background:var(--c1)}.r{background:var(--c2)}.f{background:var(--c3)}
 </style>
@@ -86,12 +104,12 @@ button{font:inherit;color:inherit;cursor:pointer}button.b:hover,select:hover{bor
 <section class="card" id="scope" aria-live="polite">
 <div class="hd"><h2 id="scope-name">ทั้งประเทศ</h2><p class="small" id="rank" hidden></p></div>
 <dl class="tiles">
-<div><dt>โควตา</dt><dd data-s="q">—</dd></div>
-<div><dt>ผู้สมัคร</dt><dd data-s="n">—</dd></div>
-<div><dt><i class="d a"></i>ตัวจริง</dt><dd data-s="a">—</dd></div>
-<div><dt><i class="d r"></i>สำรอง</dt><dd data-s="r">—</dd></div>
-<div><dt><i class="d f"></i>ไม่ผ่าน</dt><dd data-s="f">—</dd></div>
-<div><dt>อัตราผ่าน</dt><dd data-s="pct">—</dd></div>
+<div style="--b:var(--q)"><dt><i class="d" style="background:var(--q)"></i>โควตา</dt><dd data-s="q">—</dd></div>
+<div style="--b:var(--n)"><dt><i class="d" style="background:var(--n)"></i>ผู้สมัคร</dt><dd data-s="n">—</dd></div>
+<div style="--b:var(--c1)"><dt><i class="d" style="background:var(--c1)"></i>ตัวจริง</dt><dd data-s="a">—</dd></div>
+<div style="--b:var(--c2)"><dt><i class="d" style="background:var(--c2)"></i>สำรอง</dt><dd data-s="r">—</dd></div>
+<div style="--b:var(--c3)"><dt><i class="d" style="background:var(--c3)"></i>ไม่ผ่าน</dt><dd data-s="f">—</dd></div>
+<div style="--b:var(--pct)"><dt><i class="d" style="background:var(--pct)"></i>อัตราผ่าน</dt><dd data-s="pct">—</dd></div>
 </dl>
 <div class="scroll" id="quota-box" hidden><table id="quota-table"><thead><tr><th>โควตาในจังหวัดนี้</th><th class="k">โควตา</th><th class="k">ผู้สมัคร</th><th class="k"><i class="d a"></i>ตัวจริง</th><th class="k"><i class="d r"></i>สำรอง</th><th class="k"><i class="d f"></i>ไม่ผ่าน</th></tr></thead><tbody id="quotas"></tbody></table></div>
 <p class="small" id="quota-shared" hidden>วิทยาลัยเดียวกันรับโควตาจาก 2 หน่วยงาน แต่ไฟล์ผู้สมัครไม่ได้ระบุว่าใครอยู่โควตาไหน จึงนับจำนวนคนรวมกัน</p>
@@ -106,14 +124,14 @@ th{font-weight:500;color:var(--muted);text-align:left;white-space:nowrap;padding
 td{padding:7px 10px 7px 0;border-bottom:1px solid var(--line)}
 tr:last-child td{border-bottom:0}
 th.k,td.k{text-align:right}th:last-child,td:last-child{padding-right:0}
-td.g{width:42%}.t{display:flex;gap:2px;height:14px}.t i{display:block;min-width:1px}.t i:last-child{border-radius:0 4px 4px 0}
+td.g{width:42%}.t{display:flex;gap:2px;height:16px}.t i{display:block;min-width:1px}.t i:last-child{border-radius:0 6px 6px 0}.t i:first-child{border-radius:6px 0 0 6px}.t i:only-child{border-radius:6px}
 tr.off{opacity:.4}
 th .d{margin-right:5px}
 .more{margin-top:12px}
 #quota-box{margin:4px 0 10px}#quota-table{border-top:1px solid var(--line)}#quota-table td{border-bottom:1px solid var(--line)}#quota-table td:first-child{font-weight:500}
 #quota-table td.q{padding-right:10px}#quota-table small{display:block;font-size:13px;font-weight:400;color:var(--muted)}#quota-shared{margin-bottom:6px}
 .scroll{overflow-x:auto}
-@media(max-width:620px){td.g,th.g,th .d{display:none}table{font-size:13px}.card{padding:14px}th,td{padding-right:7px}#quota-table td.q{padding-right:7px}}
+@media(max-width:620px){td.g,th.g,th .d{display:none}table{font-size:13px}.card{padding:16px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles dd{font-size:24px}th,td{padding-right:7px}#quota-table td.q{padding-right:7px}}
 </style>
 <section class="card" aria-labelledby="ph"><h2 id="ph">แยกตามโครงการ</h2>
 <table><thead><tr><th>โครงการ</th><th class="g"><span class="small">สัดส่วนผล</span></th><th class="k">ผู้สมัคร</th><th class="k"><i class="d a"></i>ตัวจริง</th><th class="k"><i class="d r"></i>สำรอง</th><th class="k"><i class="d f"></i>ไม่ผ่าน</th></tr></thead><tbody id="projects"></tbody></table></section>
@@ -125,9 +143,9 @@ th .d{margin-right:5px}
 .box th button{background:none;border:0;padding:10px 10px 10px 0;width:100%;text-align:inherit}
 .box th.k button{padding-left:4px}.box th:last-child button{padding-right:0}.box th button:hover{color:var(--ink)}
 th[aria-sort=ascending] button::after{content:" ↑"}th[aria-sort=descending] button::after{content:" ↓"}
-#rows tr{cursor:pointer}#rows tr:hover td{background:color-mix(in oklab,var(--ink) 5%,transparent)}
-#rows tr[aria-current] td{background:color-mix(in oklab,var(--c1) 16%,var(--card));font-weight:600}
-#rows button{background:none;border:0;padding:0;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+#rows tr{cursor:pointer}#rows tr:hover td{background:color-mix(in oklab,var(--sun) 22%,#fff)}
+#rows tr[aria-current] td{background:color-mix(in oklab,var(--sun) 48%,#fff);font-weight:600}
+#rows button{background:none;border:0;padding:0;text-align:left;text-decoration:underline;text-decoration-color:var(--sea);text-underline-offset:3px}
 @media(max-width:620px){.box th button{padding:10px 5px 10px 0}.box th.k button{padding-left:0}.box td{padding-right:5px}}
 details{font-size:14px;color:var(--muted)}summary{cursor:pointer}details ul{margin:6px 0 0;padding-left:1.3em}
 </style>
@@ -221,8 +239,9 @@ const MAP = {"w":1000,"h":1844,"inset":{"x":560,"y":1165,"w":440,"h":564.3,"src"
   };
 
   // ---------- สีแผนที่ ----------
-  const ZERO = 'color-mix(in oklab, var(--ink) 9%, var(--card))';
-  const shade = (i, n) => `color-mix(in oklab, var(--c1) ${Math.round(16 + (84 * i) / Math.max(1, n - 1))}%, var(--card))`;
+  const ZERO = '#e4e9ec';
+  const HUE = {n: 'var(--n)', q: 'var(--q)', a: 'var(--c1)', pct: 'var(--pct)'};
+  const shade = (i, n) => `color-mix(in oklab, var(--m) ${Math.round(16 + (84 * i) / Math.max(1, n - 1))}%, var(--card))`;
   const quantile = (v, q) => { const i = (v.length - 1) * q, lo = Math.floor(i); return v[lo] + (v[Math.min(lo + 1, v.length - 1)] - v[lo]) * (i - lo); };
   const makeBins = (rows, m) => {
     const v = rows.map((d) => d[m]).filter((x) => x > 0).sort((a, b) => a - b);
@@ -353,6 +372,7 @@ const MAP = {"w":1000,"h":1844,"inset":{"x":560,"y":1165,"w":440,"h":564.3,"src"
   const draw = () => {
     const rows = provinces(), bins = makeBins(rows, st.metric);
     current = new Map(rows.map((d) => [d.name, d]));
+    box.closest('.card').style.setProperty('--m', HUE[st.metric]);
     shapes.forEach(([e, p]) => { e.style.fill = bins.color(current.get(p.n)[st.metric]); });
     const picked = byName.get(st.province);
     sel1.setAttribute('d', picked?.d ?? '');
