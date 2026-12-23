@@ -15,8 +15,9 @@
 body{--m:var(--all);--bg:#e8faf8;--line:#cfe8ea;--g1:#35d6cf;--g2:#22bfe0}
 body[data-v=nurse]{--m:var(--nurse);--bg:#fff1f1;--line:#f6d6d8;--g1:#ff9a86;--g2:#ff7488}
 body[data-v=health]{--m:var(--health);--bg:#f5f0ff;--line:#e2d6fa;--g1:#c6a8ff;--g2:#ab92ff}
+body.pgs[data-v=all] #mix-col+th.g,body.pgs[data-v=all] #mix td.g{width:34%}
 body.noq .qt,body[data-v=health].noq .qm{display:none!important}
-body[data-v=health] .nh{display:none!important}
+body[data-v=health] .nh,body:not(.pgs) .pgc{display:none!important}
 body:not([data-v=all]) .va,body:not([data-v=nurse]) .vn,body:not([data-v=health]) .vh,body[data-v=all] .vf{display:none!important}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai","Noto Sans Thai","Leelawadee UI",Thonburi,Tahoma,sans-serif;overflow-x:clip}
@@ -102,6 +103,11 @@ button{font:inherit;color:inherit;cursor:pointer}button.b:hover,select:hover{bor
 .tiles div{background:color-mix(in oklab,var(--m) var(--p,10%),#fff);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between}
 .tiles dt{font-size:14px;display:flex;align-items:center;gap:6px}
 .tiles dd{margin:0;font-family:var(--disp);font-size:28px;font-weight:600;line-height:1.35}
+.qpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.qpair div{background:color-mix(in oklab,var(--m) 11%,#fff);border-left:0;border-radius:16px;padding:10px 14px}
+.qpair span{display:block;font-size:14px;font-weight:500;color:color-mix(in oklab,var(--m) 72%,#000)}
+.qpair b{font-family:var(--disp);font-size:28px;font-weight:600;line-height:1.35;margin-right:8px}
+.qpair small{font-size:13px;color:var(--muted)}
 .d{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
 .a{background:var(--m)}.r{background:color-mix(in oklab,var(--m) 42%,#fff)}.f{background:var(--gray)}
 .dn{background:var(--nurse)}.dh{background:var(--health)}
@@ -124,8 +130,12 @@ button{font:inherit;color:inherit;cursor:pointer}button.b:hover,select:hover{bor
 <div class="side">
 <section class="card" id="scope" aria-live="polite">
 <div class="hd"><h2 id="scope-name">ทั้งประเทศ</h2><p class="small" id="rank" hidden></p></div>
+<div class="qpair va">
+<div style="--m:var(--nurse)"><span>โควตาพยาบาล</span><b id="qn">—</b><small id="qn-of"></small></div>
+<div style="--m:var(--health)"><span>โควตาสาธารณสุขฯ</span><b id="qh">—</b><small id="qh-of"></small></div>
+</div>
 <dl class="tiles">
-<div class="qt"><dt id="q-label">โควตา</dt><dd data-s="q">—</dd></div>
+<div class="qt"><dt>โควตา</dt><dd data-s="q">—</dd></div>
 <div style="--p:26%"><dt>ผู้สมัคร</dt><dd data-s="n">—</dd></div>
 <div><dt><i class="d a"></i>ตัวจริง</dt><dd data-s="a">—</dd></div>
 <div><dt><i class="d r"></i>สำรอง</dt><dd data-s="r">—</dd></div>
@@ -147,22 +157,22 @@ th.k,td.k{text-align:right}th:last-child,td:last-child{padding-right:0}
 td.g{width:42%}.t{display:flex;gap:2px;height:16px}.t i{display:block;min-width:1px}.t i:last-child{border-radius:0 6px 6px 0}.t i:first-child{border-radius:6px 0 0 6px}.t i:only-child{border-radius:6px}
 tr.off{opacity:.4}
 td:first-child .d,th .d{margin-right:7px}
-tr.sub td:first-child{padding-left:20px;color:var(--muted)}td small{display:block;font-size:13px;color:var(--muted);padding-left:17px}td small.flush{padding-left:0}
+tr.sub td:first-child{padding-left:20px;color:var(--muted)}td small{display:block;font-size:13px;color:var(--muted);padding-left:17px}td small.flush,td.k small{padding-left:0}td.k small{font-size:12px;line-height:1.2;white-space:nowrap}
 .more{margin-top:12px}
 button.slim{min-height:36px;font-size:14px;padding:3px 14px}
 .tog{background:none;border:0;padding:0;text-align:left;font-weight:500}.tog::before{content:"▸";display:inline-block;width:.95em;color:var(--m)}.tog[aria-expanded=true]::before{content:"▾"}
 #progs tr.sub td{background:color-mix(in oklab,var(--m) 5%,#fff)}.qhead,.qm{white-space:normal}
-.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:16px;align-items:start}body[data-v=health] .pair td.g{width:19%}body[data-v=health] .pair th,body[data-v=health] .pair td{padding-right:8px}body[data-v=health] .pair :is(th,td):last-child{padding-right:0}body[data-v=health] .pair th.g .small{white-space:normal;display:block;line-height:1.35}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:16px;align-items:start}body.pgs .pair td.g{width:19%}body.pgs .pair th,body.pgs .pair td{padding-right:8px}body.pgs .pair :is(th,td):last-child{padding-right:0}body.pgs .pair th.g .small{white-space:normal;display:block;line-height:1.35}
 body[data-v=nurse] .sum,body.onelv .sum,body.onelv .lvc,body[data-v=all] .one,body[data-v=health]:not(.onelv) .one,body[data-v=health] .abn,body[data-v=nurse] .abh{display:none}
 .scroll{overflow-x:auto}
-@media(max-width:620px){td.g,th.g{display:none}table{font-size:13px}.card{padding:16px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles dd{font-size:24px}th,td{padding-right:7px}body[data-v=health] .pair th,body[data-v=health] .pair td{padding-right:4px}#progs tr.sub td:first-child{padding-left:14px}}
+@media(max-width:620px){td.g,th.g{display:none}table{font-size:13px}.card{padding:16px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles dd{font-size:24px}th,td{padding-right:7px}body.pgs .pair th,body.pgs .pair td{padding-right:4px}#progs tr.sub td:first-child{padding-left:14px}}
 </style>
 <section class="card" aria-labelledby="ph"><h2 id="ph">แยกตามคณะ</h2>
 <table><thead><tr><th id="mix-col">คณะ</th><th class="g"><span class="small">เข้ม ตัวจริง · อ่อน สำรอง · เทา ไม่ผ่าน</span></th><th class="k qm">โควตา</th><th class="k">ผู้สมัคร</th><th class="k">ตัวจริง</th><th class="k">สำรอง</th><th class="k">ไม่ผ่าน</th></tr></thead><tbody id="mix"></tbody></table>
 </section>
 <style>
 .fill{flex:1 1 0;min-height:320px;display:flex;flex-direction:column}
-body[data-v=all] .fill{min-height:430px}
+body[data-v=all] .fill{min-height:430px}body[data-v=all].pgs .fill{min-height:310px}
 .box{flex:1 1 0;min-height:0;overflow:auto;margin-top:8px}
 @media(max-width:860px){.fill{flex:none}.box{flex:none;max-height:520px}}
 .box th{position:sticky;top:0;background:var(--card);padding:0}
@@ -195,8 +205,8 @@ details{font-size:14px;color:var(--muted)}summary{cursor:pointer}details ul{marg
 </div>
 
 <div class="pair">
-<section class="card vh" aria-labelledby="gh"><div class="hd"><h2 id="gh">แยกตามหลักสูตร</h2><button class="b slim" id="open-all" type="button"></button></div>
-<div class="scroll"><table><thead><tr><th>หลักสูตร</th><th class="g"><span class="small">เข้ม ตัวจริง · อ่อน สำรอง · เทา ไม่ผ่าน</span></th><th class="k qhead">โควตา</th><th class="k">ผู้สมัคร</th><th class="k">ตัวจริง</th><th class="k">สำรอง</th><th class="k">ไม่ผ่าน</th></tr></thead><tbody id="progs"></tbody></table></div>
+<section class="card pgc" id="prog-card" aria-labelledby="gh"><div class="hd"><h2 id="gh">แยกตามหลักสูตร</h2><button class="b slim" id="open-all" type="button"></button></div>
+<div class="scroll"><table><thead><tr><th>หลักสูตร</th><th class="g"><span class="small">เข้ม ตัวจริง · อ่อน สำรอง · เทา ไม่ผ่าน</span></th><th class="k qhead" id="prog-q">โควตา</th><th class="k">ผู้สมัคร</th><th class="k">ตัวจริง</th><th class="k">สำรอง</th><th class="k">ไม่ผ่าน</th></tr></thead><tbody id="progs"></tbody></table></div>
 <p class="small" id="full-note" style="margin-top:10px" hidden></p>
 <p class="small" style="margin-top:10px">นับคนละ 1 หลักสูตร คือหลักสูตรที่ได้ตัวจริงหรือสำรอง คนที่ไม่ติดเลยนับที่อันดับ 1</p></section>
 <div class="side">
@@ -413,6 +423,7 @@ const MAP = {"w":1000,"h":1844,"inset":{"x":560,"y":1165,"w":440,"h":564.3,"src"
   };
 
   // ---------- ตาราง ----------
+  const quotaCell = (d, cls) => { const td = el('td', 'k ' + cls, num(d.q)); if (d.wide) td.append(el('small', '', 'ทั้งประเทศ')); return td; };
   const breakdown = (id, rows, {dim, quota} = {}) => {
     const max = Math.max(1, ...rows.map((d) => d.n));
     $(id).replaceChildren(...rows.map((d) => {
@@ -425,7 +436,7 @@ const MAP = {"w":1000,"h":1844,"inset":{"x":560,"y":1165,"w":440,"h":564.3,"src"
       t.style.width = (100 * d.n) / max + '%';
       [['a', d.a], ['r', d.r], ['f', d.f]].forEach(([c, v]) => { if (v) { const i = el('i', c); i.style.flex = v + ' 1 0'; t.append(i); } });
       g.append(t);
-      tr.append(name, g, ...(quota ? [el('td', 'k ' + quota, num(d.q))] : []), ...[d.n, d.a, d.r, d.f].map((v) => el('td', 'k', num(v))));
+      tr.append(name, g, ...(quota ? [quotaCell(d, quota)] : []), ...[d.n, d.a, d.r, d.f].map((v) => el('td', 'k', num(v))));
       return tr;
     }));
     if (!rows.length) { const tr = el('tr'), td = el('td', 'small', 'ไม่มีผู้สมัครตามเงื่อนไขนี้'); td.colSpan = 7; tr.append(td); $(id).append(tr); }
@@ -456,8 +467,12 @@ const MAP = {"w":1000,"h":1844,"inset":{"x":560,"y":1165,"w":440,"h":564.3,"src"
     const rows = provinces(), fac = st.metric === 'fac', bins = fac ? null : makeBins(rows, st.metric);
     document.body.dataset.v = st.view;
     document.body.classList.toggle('onelv', !!st.level);
-    document.body.classList.toggle('noq', st.view === 'health' && !!st.province);
+    document.body.classList.toggle('noq', st.view !== 'nurse' && !!st.province);
+    document.body.classList.toggle('pgs', st.view === 'health' || (st.view === 'all' && !!st.province));
     all('.qhead').forEach((e) => { e.textContent = st.view === 'health' && st.province ? 'โควตาทั้งประเทศ' : 'โควตา'; });
+    $('prog-q').textContent = st.province ? 'โควตาทั้งประเทศ' : 'โควตา';
+    $('gh').textContent = st.view === 'all' ? 'โควตาคณะสาธารณสุขฯ ที่คนจังหวัดนี้สมัคร' : 'แยกตามหลักสูตร';
+    $('prog-card').style.setProperty('--m', 'var(--health)');
     all('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === st.view));
     all('[data-m]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === st.metric));
     all('[data-lv]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lv === st.level));
@@ -473,10 +488,13 @@ const MAP = {"w":1000,"h":1844,"inset":{"x":560,"y":1165,"w":440,"h":564.3,"src"
       : [el('span', '', st.metric === 'pct' ? 'ร้อยละของผู้สมัคร' : 'คน'), ...(bins.zero ? [key(ZERO, '0')] : []), ...bins.labels.map((t, i) => key(shade(i, bins.n), t))]));
 
     const mine = quotaOf(st.province), hq = healthQuota(st);
-    const scopeQ = st.view === 'nurse' ? seats(mine) : st.view === 'health' ? (st.province ? null : seats(hq)) : seats(mine) + (st.province ? 0 : seats(hq));
-    // หน้ารวม เมื่อเลือกจังหวัด มีเฉพาะโควตาพยาบาลที่แบ่งตามจังหวัด
-    const nurseOnly = st.view === 'all' && !!st.province;
-    $('q-label').textContent = nurseOnly ? 'โควตาพยาบาล' : 'โควตา';
+    const scopeQ = st.view === 'nurse' ? seats(mine) : st.view === 'health' ? (st.province ? null : seats(hq)) : st.province ? null : seats(mine) + seats(hq);
+    // หน้ารวม: โควตาพยาบาลแบ่งตามจังหวัด ส่วนสาธารณสุขฯ เป็นยอดทั้งประเทศเสมอ
+    const levelQ = (rows, l) => seats(rows.filter((x) => DATA.programs[x[0]][2] === l));
+    $('qn').textContent = num(seats(mine));
+    $('qn-of').textContent = st.province ? 'เฉพาะจังหวัดนี้' : 'ทั้งประเทศ';
+    $('qh').textContent = num(seats(DATA.hquota));
+    $('qh-of').textContent = `ทั้งประเทศ · ป.ตรี ${num(levelQ(DATA.hquota, 'bach'))} · ปวส. ${num(levelQ(DATA.hquota, 'voc'))}`;
     const scope = {...total(inProvince(inProject())), q: scopeQ}, country = total(inProject());
     all('[data-s]').forEach((e) => { const v = scope[e.dataset.s]; e.textContent = e.dataset.s === 'pct' ? pct(v) : num(v); });
     $('scope-name').textContent = (!st.province ? 'ทั้งประเทศ' : st.province === 'กรุงเทพมหานคร' ? st.province : 'จังหวัด' + st.province) + (st.program ? ' · ' + st.program : st.level ? ' · ' + LEVEL[st.level] : '') + (st.project ? ' · ' + projectName(st.project) : '');
@@ -492,13 +510,13 @@ const MAP = {"w":1000,"h":1844,"inset":{"x":560,"y":1165,"w":440,"h":564.3,"src"
     const from = units.map((x) => `${area(x[3])} ที่ ${DATA.colleges[x[1]][0]} ${num(x[2])} คน${x[4] ? ' (ไม่มีทุนสนับสนุน)' : ''}`);
     const poolOnly = st.view === 'health' && st.project && pooled.has(st.project);
     const unit = st.view === 'nurse' || st.level ? ['ผู้สมัคร', 'คน'] : ['ใบสมัคร', 'ใบ'];
-    const ratio = poolOnly || nurseOnly || !scope.q ? '' : `${unit[0]} ${(scope.n / scope.q).toFixed(1)} ${unit[1]}ต่อโควตา 1 คน`;
+    const ratio = poolOnly || !scope.q ? '' : `${unit[0]} ${(scope.n / scope.q).toFixed(1)} ${unit[1]}ต่อโควตา 1 คน`;
     const lv = (l) => num(seats(hq.filter((x) => DATA.programs[x[0]][2] === l)));
     const say = (...t) => t.filter(Boolean).join(' · ');
     $('quota-by').textContent = {
       nurse: () => say(st.project ? '' : 'โควตา: ' + (st.province ? from : parts).join(' · '), ratio),
       health: () => (st.province ? 'โควตาของคณะนี้กำหนดตามวิทยาลัยและหลักสูตร ไม่ได้แบ่งตามจังหวัดของผู้สมัคร' : say(st.level || st.program || st.project ? '' : `โควตา: ปริญญาตรี ${lv('bach')} คน · ปวส. ${lv('voc')} คน`, ratio)),
-      all: () => (st.province ? 'คณะสาธารณสุขฯ กำหนดโควตาตามวิทยาลัยและหลักสูตร ไม่ได้แบ่งตามจังหวัด' : say(`โควตา: คณะพยาบาลศาสตร์ ${num(seats(mine))} คน · คณะสาธารณสุขฯ ${num(seats(hq))} คน`, ratio)),
+      all: () => (st.province ? 'โควตาสาธารณสุขฯ กำหนดตามวิทยาลัยและหลักสูตร ไม่ได้แบ่งตามจังหวัด จึงแสดงยอดทั้งประเทศ' : ratio),
     }[st.view]();
     // เลือกจังหวัดในคณะพยาบาล: ตารางโครงการแสดงวิทยาลัยแล้ว จึงไม่ต้องมีตารางวิทยาลัยซ้ำ
     const byQuota = st.view === 'nurse' && !!st.province;
@@ -513,13 +531,28 @@ const MAP = {"w":1000,"h":1844,"inset":{"x":560,"y":1165,"w":440,"h":564.3,"src"
     const programs = DATA.programs.map((p) => p[0]), projects = DATA.projects.map(projectName);
     const byProject = (rows) => rows.filter((x) => !st.project || DATA.projects[x[1]] === st.project);
     const levels = (rows) => Object.keys(LEVEL).map((l) => ({id: l, name: LEVEL[l], ...total(rows.filter((x) => levelOf(x) === l))}));
-    const levelQ = (rows, l) => seats(rows.filter((x) => DATA.programs[x[0]][2] === l));
     $('ph').textContent = {all: 'แยกตามคณะและระดับ', nurse: st.province ? 'โควตาในจังหวัดนี้ แยกตามโครงการ' : 'แยกตามโครงการ', health: 'แยกตามระดับ'}[st.view];
     $('mix-col').textContent = {all: 'คณะ', nurse: 'โครงการ', health: 'ระดับ'}[st.view];
+    const cols = DATA.colleges.map((c) => c[0]);
+    const drawPrograms = (rows, quotaRows) => {
+      // แยกตามหลักสูตร กดเปิดดูรายวิทยาลัยได้
+      const isOpen = (n) => (st.openAll ?? (st.program ? n === st.program : !!st.province)) !== st.flip.has(n);
+      const listed = group(rows, 6, programs).sort(order), anyOpen = listed.some((d) => isOpen(d.name));
+      $('open-all').textContent = anyOpen ? 'ซ่อนรายวิทยาลัย' : 'แสดงโควตารายวิทยาลัย';
+      $('open-all').onclick = () => { st.openAll = !anyOpen; st.flip.clear(); draw(); };
+      breakdown('progs', listed.flatMap((d) => {
+        const i = programs.indexOf(d.name), open = isOpen(d.name), mineQ = quotaRows.filter((x) => x[0] === i);
+        const toggle = () => { st.flip.has(d.name) ? st.flip.delete(d.name) : st.flip.add(d.name); draw(); };
+        const subs = open ? group(rows.filter((x) => x[6] === i), 2, cols).map((c) => ({...c, sub: true, of: d.name, q: seats(mineQ.filter((x) => cols[x[1]] === c.name))})).sort((a, b) => b.q - a.q || order(a, b)) : [];
+        return [{...d, q: seats(mineQ), open, toggle}, ...subs];
+      }), {dim: st.program, quota: 'qh'});
+    };
     if (st.view === 'all') {
+      $('full-note').hidden = true;
+      if (st.province) drawPrograms(here.filter((x) => facOf(x) === 'health'), hq);
       breakdown('mix', Object.entries(FAC).flatMap(([id, f]) => {
         const mineRows = here.filter((x) => facOf(x) === id);
-        return [{name: f.name, color: f.color, note: id === 'nurse' ? 'ปริญญาตรี พยาบาลศาสตรบัณฑิต' : '', ...total(mineRows), q: id === 'nurse' ? seats(mine) : st.province ? null : seats(hq)}, ...(id === 'nurse' ? [] : levels(mineRows).map((d) => ({...d, q: st.province ? null : levelQ(hq, d.id), color: f.color, sub: true})))];
+        return [{name: f.name, color: f.color, note: id === 'nurse' ? 'ปริญญาตรี พยาบาลศาสตรบัณฑิต' : '', ...total(mineRows), q: id === 'nurse' ? seats(mine) : seats(hq), wide: id !== 'nurse' && !!st.province}, ...(id === 'nurse' ? [] : levels(mineRows).map((d) => ({...d, q: levelQ(hq, d.id), wide: !!st.province, color: f.color, sub: true})))];
       }), {quota: 'qm'});
     } else if (st.view === 'nurse') {
       const seatsAt = DATA.nquota.filter((x) => !st.province || DATA.provinces[x[0]] === st.province), names = DATA.colleges.map((c) => c[0]);
@@ -539,17 +572,7 @@ const MAP = {"w":1000,"h":1844,"inset":{"x":560,"y":1165,"w":440,"h":564.3,"src"
       // แยกตามระดับ: โควตาทุกระดับ ไม่ขึ้นกับระดับหรือหลักสูตรที่เลือก
       const wide = healthQuota({project: st.project}), inLevel = healthQuota({project: st.project, level: st.level});
       breakdown('mix', levels(byProject(inProvince(inFac()))).map((d) => ({...d, q: levelQ(wide, d.id)})), {dim: st.level && LEVEL[st.level], quota: 'qm'});
-      // แยกตามหลักสูตร กดเปิดดูรายวิทยาลัยได้
-      const isOpen = (n) => (st.openAll ?? (st.program ? n === st.program : !!st.province)) !== st.flip.has(n), cols = DATA.colleges.map((c) => c[0]);
-      const listed = group(byProject(here), 6, programs).sort(order), anyOpen = listed.some((d) => isOpen(d.name));
-      $('open-all').textContent = anyOpen ? 'ซ่อนรายวิทยาลัย' : 'แสดงโควตารายวิทยาลัย';
-      $('open-all').onclick = () => { st.openAll = !anyOpen; st.flip.clear(); draw(); };
-      breakdown('progs', listed.flatMap((d) => {
-        const i = programs.indexOf(d.name), open = isOpen(d.name), mineQ = inLevel.filter((x) => x[0] === i);
-        const toggle = () => { st.flip.has(d.name) ? st.flip.delete(d.name) : st.flip.add(d.name); draw(); };
-        const subs = open ? group(byProject(here).filter((x) => x[6] === i), 2, cols).map((c) => ({...c, sub: true, of: d.name, q: seats(mineQ.filter((x) => cols[x[1]] === c.name))})).sort((a, b) => b.q - a.q || order(a, b)) : [];
-        return [{...d, q: seats(mineQ), open, toggle}, ...subs];
-      }), {dim: st.program, quota: 'qh'});
+      drawPrograms(byProject(here), inLevel);
       const inProjects = group(here.filter((x) => !st.program || programs[x[6]] === st.program), 1, projects);
       const projectQ = (n) => { const i = projects.indexOf(n), r = DATA.hquota.filter((x) => x[3] === i && (!st.level || DATA.programs[x[0]][2] === st.level) && (!st.program || programs[x[0]] === st.program)); return r.length ? seats(r) : null; };
       const empty = st.province ? [] : projects.filter((n) => projectQ(n) && !inProjects.some((d) => d.name === n)).map((name) => ({name, ...total([])}));
@@ -565,7 +588,7 @@ const MAP = {"w":1000,"h":1844,"inset":{"x":560,"y":1165,"w":440,"h":564.3,"src"
     $('both').hidden = !twice;
     const colleges = group(scopeRows, 2, DATA.colleges.map((c) => c[0])).sort(order).map((d) => {
       const i = DATA.colleges.findIndex((c) => c[0] === d.name);
-      return {...d, q: DATA.colleges[i][1] === 'nurse' ? seats(mine.filter((x) => x[1] === i)) : st.view === 'all' && st.province ? null : seats(hq.filter((x) => x[1] === i)), color: st.view === 'all' ? FAC[DATA.colleges[i][1]].color : null};
+      return {...d, q: DATA.colleges[i][1] === 'nurse' ? seats(mine.filter((x) => x[1] === i)) : seats(hq.filter((x) => x[1] === i)), wide: st.view === 'all' && !!st.province && DATA.colleges[i][1] === 'health', color: st.view === 'all' ? FAC[DATA.colleges[i][1]].color : null};
     });
     breakdown('colleges', st.more ? colleges : colleges.slice(0, 10), {quota: 'qc'});
     $('all-note').textContent = `โควตาทั้งหมด ${num(seats(DATA.nquota) + seats(DATA.hquota))} คน ในตารางนี้แสดงเฉพาะพยาบาล ${num(seats(DATA.nquota))} คน ส่วนคณะสาธารณสุขฯ อีก ${num(seats(DATA.hquota))} คน กำหนดตามวิทยาลัยและหลักสูตร ไม่ได้แบ่งตามจังหวัด`;
