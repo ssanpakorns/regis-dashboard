@@ -27,7 +27,7 @@ h1{font-weight:600;font-size:26px}h2{font-weight:500;font-size:20px}h2.big{font-
 .top{background:var(--teal);position:relative;overflow:hidden}
 .top svg{position:absolute;right:0;top:0}
 .top .wrap{position:relative;padding-top:18px;display:flex;flex-direction:column;gap:14px}
-.top br{display:none}
+.top br{display:none}.asof{margin:-8px 0 2px;font-size:15px}.asof b{font-weight:600}
 .tabs{display:flex;gap:6px}
 .tabs button{border:0;border-radius:14px 14px 0 0;min-height:48px;padding:8px 24px;font:500 17px var(--disp);background:rgb(255 255 255/.45)}
 .tabs button:hover{background:rgb(255 255 255/.7)}.tabs button[aria-pressed=true]{background:var(--page)}
@@ -67,7 +67,7 @@ section.tab{display:flex;flex-direction:column;gap:20px}
 .row{width:100%;border:0;border-radius:10px;background:none;text-align:left;min-height:44px;padding:4px 8px;display:grid;grid-template-columns:30px minmax(120px,200px) minmax(60px,1fr) 72px;align-items:center;gap:12px}
 .row:hover{background:var(--page)}.row>:first-child{color:var(--muted);text-align:right}.row>:nth-child(2){font-weight:500}.row b{font-weight:600;text-align:right}
 .bar{display:flex;gap:2px;height:16px}.bar i{display:block;border-radius:4px}
-.acts{display:flex;flex-wrap:wrap;gap:10px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}.seg.two button{padding:4px 16px;min-height:40px}.row.zone>:nth-child(2) small{display:block;font-weight:400;font-size:14px;line-height:1.35;color:var(--muted)}.row.zone{grid-template-columns:30px minmax(190px,320px) minmax(60px,1fr) 72px;padding:7px 8px}.pv.dim{opacity:.22}.mid{color:var(--muted);font-size:14px;line-height:1.35;display:block}tr[aria-current]>*{background:var(--bg)}.seatgrid>.wide{grid-column:1/-1}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{border:2px solid var(--line);border-radius:99px;min-height:44px;padding:4px 14px;font-weight:500;background:#fff}.chips button:hover{border-color:var(--c)}.chips button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
 .seatgrid{display:grid;grid-template-columns:minmax(320px,4fr) minmax(0,8fr);gap:20px;align-items:start}
@@ -83,7 +83,7 @@ th:first-child{text-align:left}tbody th{font-weight:500}tbody tr:last-child>*{bo
 thead button{border:0;background:none;padding:0;min-height:32px;text-align:inherit;font-weight:500}thead button:hover{text-decoration:underline}
 [aria-sort=ascending] button::after{content:" ↑"}[aria-sort=descending] button::after{content:" ↓"}
 .tog{border:0;background:none;padding:2px 0;min-height:36px;text-align:left;font-weight:500}.tog::before{content:"";display:inline-block;width:7px;height:7px;border:solid var(--c);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);margin:0 11px 2px 2px}.tog[aria-expanded=true]::before{transform:rotate(45deg);margin-bottom:4px}.tog:hover{text-decoration:underline;text-underline-offset:4px}
-.mix{display:flex;align-items:center;gap:12px}.mix .meter{flex:1;height:12px;border-radius:6px}.mix span:last-child{width:60px;text-align:left}
+.mix{display:flex;align-items:center;gap:12px}.mix .meter{flex:1;height:12px;border-radius:6px}.mix span:last-child{width:70px;text-align:left}
 .ratio{display:flex;align-items:center;gap:12px}.ratio b{width:44px;text-align:left;font-weight:600}.ratio span{flex:1;height:12px}.ratio i{display:block;height:100%;border-radius:6px;background:var(--c)}
 tr.sub>*{background:#f7fbfc;color:var(--soft)}tr.sub>:first-child{padding-left:30px;font-weight:400}
 .go{border:0;background:none;padding:0;min-height:32px;text-align:left;font-weight:500;text-decoration:underline;text-decoration-color:#9fd8de;text-underline-offset:4px}.go:hover{text-decoration-color:var(--ink)}
@@ -91,7 +91,7 @@ tr.sub>*{background:#f7fbfc;color:var(--soft)}tr.sub>:first-child{padding-left:3
 select{background:#fff;border:2px solid #9fd8de;border-radius:14px;min-height:46px;padding:6px 12px;color:var(--ink);max-width:100%}
 .keys{display:flex;flex-wrap:wrap;gap:4px 28px;font-size:15px;color:var(--soft)}
 details{font-size:15px;color:var(--soft)}summary{cursor:pointer;min-height:32px}details ul{margin:6px 0 0;padding-left:1.3em}
-.dock,.sheet,.phone,.meta,.u{display:none}.nw{white-space:nowrap}
+.say{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:28px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 20px;max-width:90vw}.dock,.sheet,.phone,.meta,.u{display:none}.nw{white-space:nowrap}
 @media(max-width:1180px){.top svg{right:-110px}.top br{display:inline}.seg button{padding:6px 13px}.legend{font-size:12px}.cards{gap:10px}.fc{padding:12px 14px 14px}.cols{gap:14px;grid-template-columns:minmax(310px,4fr) minmax(0,8fr)}.seatgrid{gap:14px;grid-template-columns:minmax(0,1fr)}.progs{display:grid!important;grid-template-columns:1fr 1fr;gap:12px 32px!important}.card{padding:18px}.row{grid-template-columns:26px minmax(110px,170px) minmax(50px,1fr) 56px;gap:10px}}
 @media(max-width:900px){
 .wrap{padding:0 16px}h1{font-size:clamp(14px,4.35vw,17px);line-height:1.4}h2{font-size:17px}h2.big{font-size:22px}
@@ -99,13 +99,13 @@ details{font-size:15px;color:var(--soft)}summary{cursor:pointer;min-height:32px}
 main{padding-top:0!important;padding-bottom:104px!important}section.tab{gap:12px}#t-seat,#t-col{padding-top:16px}
 .scope{background:var(--teal);margin:0 -16px;padding:0 16px 14px}.search{flex:1;border-color:#fff}
 .cards{grid-template-columns:1fr 1fr 1.45fr 1fr;gap:6px}.fc{border-width:2px;border-radius:12px;min-height:46px;padding:2px;align-items:center;justify-content:center;color:var(--c)}.fc>:not(.nm),.fc .nm i{display:none}.fc .nm{font-size:15px;color:inherit}.fc[aria-pressed=true]{background:var(--c);color:#fff}
-.phone{display:flex;align-items:center;justify-content:space-between;gap:12px}.phone>div:first-child{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.3;color:var(--soft)}.phone b{font:600 28px/1.2 var(--disp);color:var(--ink)}
+.asof{font-size:13px;margin:-8px 0 0;line-height:1.4}.phone{display:flex;align-items:center;justify-content:space-between;gap:12px}.phone>div:first-child{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.3;color:var(--soft)}.phone b{font:600 28px/1.2 var(--disp);color:var(--ink)}
 .phone .seg{align-self:auto;background:#d9eef1;border-radius:12px;padding:3px}.phone .seg button{padding:4px 16px}.phone .seg button[aria-pressed=true]{background:#fff;color:inherit}
 .cols,.seatgrid{display:block}.progs{display:flex!important;gap:12px!important}.seatgrid .card+.card{margin-top:12px}.card{border-radius:18px;padding:14px 16px;gap:12px}
 body[data-view=list] .mapcard,body[data-view=map] #panel,body[data-view=map] #full{display:none}
 .mapcard h2{display:none}.legend{font-size:12px}
-#panel .hd:first-child{display:none}.stack{height:22px;border-radius:7px}.trio dd b{font-size:24px;line-height:1.3}.trio dd span{display:none}.trio dt{font-size:15px;gap:6px}.trio dt i{width:12px;height:12px;border-radius:3px}
-.row{grid-template-columns:24px 122px minmax(0,1fr) 46px;gap:8px;min-height:48px}.bar{height:12px}
+#panel .top-hd{display:none}.say{bottom:92px}.stack{height:22px;border-radius:7px}.trio dd b{font-size:24px;line-height:1.3}.trio dd span{display:none}.trio dt{font-size:15px;gap:6px}.trio dt i{width:12px;height:12px;border-radius:3px}
+.row{grid-template-columns:24px 122px minmax(0,1fr) 46px;gap:8px;min-height:48px}.row.zone{grid-template-columns:24px minmax(0,1.7fr) minmax(0,1fr) 46px}.row.zone small,.fold .mid{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.bar{height:12px}
 /* ตารางกลายเป็นรายการบนจอแคบ */
 table.fold,.fold tbody{display:block}.fold thead{display:none}.fold tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--hair)}.fold tbody tr:last-child{border-bottom:0}
 .fold th,.fold td{border:0;padding:0;text-align:left}.fold tr>:first-child{grid-row:1;grid-column:1}.fold .w:has(>.small){display:none}.fold .w{grid-row:2;grid-column:1/-1;padding:2px 0}.fold td[data-l]:not(.w):not(.hl){grid-column:1/-1;font-size:15px;color:var(--soft)}.fold td[data-l]:not(.w)::before{content:attr(data-l) " "}.fold td.hl{grid-row:1;grid-column:2;text-align:right;align-self:center}
@@ -125,6 +125,7 @@ body.sheeted main{padding-bottom:calc(54vh + 90px)!important}}
 <svg aria-hidden="true" width="300" height="120" viewBox="0 0 300 120"><circle cx="236" cy="14" r="84" fill="#ffd338"/><path d="M150 34h18v-18h18v18h18v18h-18v18h-18v-18h-18z" fill="#fff"/><circle cx="118" cy="84" r="9" fill="#fff"/></svg>
 <div class="wrap">
 <h1>Dashboard แสดงข้อมูลการรับสมัครนักศึกษา <br>รอบที่ 1 (Portfolio) จำแนกรายจังหวัด</h1>
+<p class="asof">ข้อมูลผลการคัดเลือก ณ <b id="asof"></b> <span>ก่อนตรวจร่างกายและสัมภาษณ์วันที่ 8 มกราคม 2570</span></p>
 <nav class="tabs" aria-label="เมนูหลัก">
 <button type="button" data-act="tab" data-v="home">ภาพรวมและรายจังหวัด</button>
 <button type="button" data-act="tab" data-v="seat">ที่นั่งว่าง</button>
@@ -139,11 +140,11 @@ body.sheeted main{padding-bottom:calc(54vh + 90px)!important}}
 <div>กำลังดู <strong id="scope-name" aria-live="polite">ทั้งประเทศ</strong><span id="scope-note"></span></div>
 <button type="button" class="b sun" id="clear" data-act="prov" data-v="" hidden>กลับไปดูทั้งประเทศ</button>
 <label class="search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#07626d" stroke-width="2.2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l5 5"/></svg>
-<input id="q" type="text" list="names" autocomplete="off" enterkeyhint="search" aria-label="ค้นหาจังหวัด" placeholder="พิมพ์ชื่อจังหวัด เช่น ปราจีนบุรี"></label>
+<input id="q" type="text" list="names" autocomplete="off" enterkeyhint="search" aria-label="ค้นหาจังหวัดหรือเขตสุขภาพ" placeholder="พิมพ์ชื่อจังหวัด หรือ เขต 5"></label>
 <datalist id="names"></datalist>
 </div>
 <div class="cards" id="cards" role="group" aria-label="เลือกคณะ"></div>
-<div class="phone"><div><b id="ph-n"></b><span>ใบสมัคร<br>ทั้งประเทศ</span></div>
+<div class="phone"><div><b id="ph-n"></b><span>ใบสมัคร<br><span id="ph-w">ทั้งประเทศ</span></span></div>
 <div class="seg" role="group" aria-label="รูปแบบการแสดง"><button type="button" data-act="view" data-v="list">รายชื่อ</button><button type="button" data-act="view" data-v="map">แผนที่</button></div></div>
 <div class="cols">
 <section class="card mapcard" aria-label="แผนที่">
@@ -173,11 +174,13 @@ body.sheeted main{padding-bottom:calc(54vh + 90px)!important}}
 <li>ภูมิลำเนาที่ระบุตามบิดา มารดา หรือผู้ปกครอง นับรวมในจังหวัดนั้น</li>
 <li>ตารางวิทยาลัยนับคนละ 1 แห่ง คือวิทยาลัยอันดับ 1 เว้นแต่ได้ตัวจริงหรือสำรองที่อันดับ 2 จึงนับที่อันดับ 2 คณะสาธารณสุขศาสตร์และสหเวชศาสตร์เลือกได้ 3 อันดับ นับที่วิทยาลัยและหลักสูตรที่ได้ตัวจริงหรือสำรอง หากไม่ติดเลยนับที่อันดับ 1</li>
 <li>ยอดรวมนับตามใบสมัคร ผู้ที่สมัครทั้งปริญญาตรีและ ปวส. จึงถูกนับทุกใบ ทั้งประเทศมี <span id="both-n"></span> คนที่ยื่นมากกว่า 1 ใบ</li>
+<li>เขตสุขภาพจัดตามจังหวัดภูมิลำเนาของผู้สมัคร 13 เขต ตามเขตสุขภาพของกระทรวงสาธารณสุข กรุงเทพมหานครคือเขต 13 โควตาพยาบาลของกรมการแพทย์และกรมสุขภาพจิตนับรวมในเขตของจังหวัดที่ระบุในเอกสาร</li>
 <li>ขอบเขตจังหวัดจาก Natural Earth ลดรายละเอียดเพื่อแสดงผล ไม่ใช่แนวเขตทางการ</li>
 </ul></details>
 </footer>
 </main>
 <aside class="sheet" id="sheet" aria-label="ตัวเลขจังหวัดที่เลือก" hidden></aside>
+<p class="say" id="say" role="status" hidden></p>
 <nav class="dock" aria-label="เมนูหลัก">
 <button type="button" data-act="tab" data-v="home"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>รายจังหวัด</button>
 <button type="button" data-act="tab" data-v="seat"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4v9h11M6 13v7M17 13v7M17 9v4"/></svg>ที่นั่งว่าง</button>
@@ -185,6 +188,8 @@ body.sheeted main{padding-bottom:calc(54vh + 90px)!important}}
 </nav>
 <script>
 const DATA = {
+  zones: [11, 13, 5, 7, 3, 7, 6, 6, 6, 3, 9, 11, 12, 6, 2, 4, 5, 8, 9, 11, 3, 4, 12, 1, 8, 9, 4, 5, 6, 12, 4, 1, 11, 12, 3, 2, 11, 7, 10, 12, 10, 11, 6, 5, 7, 4, 1, 1, 10, 8, 12, 12, 6, 5, 5, 4, 6, 4, 5, 11, 9, 2, 8, 8, 10, 8, 2, 3, 10, 4, 1, 1, 5, 2, 8, 1, 1],
+  asof: "28 ธันวาคม 2569",
   provinces: ["กระบี่", "กรุงเทพมหานคร", "กาญจนบุรี", "กาฬสินธุ์", "กำแพงเพชร", "ขอนแก่น", "จันทบุรี", "ฉะเชิงเทรา", "ชลบุรี", "ชัยนาท", "ชัยภูมิ", "ชุมพร", "ตรัง", "ตราด", "ตาก", "นครนายก", "นครปฐม", "นครพนม", "นครราชสีมา", "นครศรีธรรมราช", "นครสวรรค์", "นนทบุรี", "นราธิวาส", "น่าน", "บึงกาฬ", "บุรีรัมย์", "ปทุมธานี", "ประจวบคีรีขันธ์", "ปราจีนบุรี", "ปัตตานี", "พระนครศรีอยุธยา", "พะเยา", "พังงา", "พัทลุง", "พิจิตร", "พิษณุโลก", "ภูเก็ต", "มหาสารคาม", "มุกดาหาร", "ยะลา", "ยโสธร", "ระนอง", "ระยอง", "ราชบุรี", "ร้อยเอ็ด", "ลพบุรี", "ลำปาง", "ลำพูน", "ศรีสะเกษ", "สกลนคร", "สงขลา", "สตูล", "สมุทรปราการ", "สมุทรสงคราม", "สมุทรสาคร", "สระบุรี", "สระแก้ว", "สิงห์บุรี", "สุพรรณบุรี", "สุราษฎร์ธานี", "สุรินทร์", "สุโขทัย", "หนองคาย", "หนองบัวลำภู", "อำนาจเจริญ", "อุดรธานี", "อุตรดิตถ์", "อุทัยธานี", "อุบลราชธานี", "อ่างทอง", "เชียงราย", "เชียงใหม่", "เพชรบุรี", "เพชรบูรณ์", "เลย", "แพร่", "แม่ฮ่องสอน"],
   projects: ["วิชาการ", "ศิลปะ-วัฒนธรรม", "บุคคลทั่วไป", "กีฬา", "โรงพยาบาลศีขรภูมิ จังหวัดสุรินทร์", "โรงพยาบาลชลประทาน จังหวัดนนทบุรี"],
   programs: [["พยาบาลศาสตรบัณฑิต", "nurse", "bach", "nurse"], ["ปวส. เทคนิคเภสัชกรรม", "health", "voc", "health"], ["พยาบาลศาสตร์", "nine", "bach", "nurse"], ["ปวส. ฉุกเฉินการแพทย์", "health", "voc", "health"], ["ป.ตรี สาธารณสุขชุมชน", "health", "bach", "health"], ["ฉุกเฉินการแพทย์", "nine", "bach", "health"], ["ป.ตรี ฉุกเฉินการแพทย์", "health", "bach", "health"], ["สาธารณสุขชุมชน", "nine", "bach", "health"], ["ทันตสาธารณสุข", "nine", "bach", "health"], ["ป.ตรี ทันตสาธารณสุข", "health", "bach", "health"], ["ปวส. เวชระเบียน", "health", "voc", "health"], ["การแพทย์แผนไทย", "nine", "bach", "health"], ["ป.ตรี การแพทย์แผนไทย", "health", "bach", "health"], ["ป.ตรี อาชีวอนามัยและความปลอดภัย", "health", "bach", "health"], ["ป.ตรี เวชระเบียน", "health", "bach", "health"], ["ป.ตรี การแพทย์แผนไทยประยุกต์", "health", "bach", "health"], ["การแพทย์แผนไทยประยุกต์", "nine", "bach", "health"], ["ป.ตรี นวัตกรรมการสื่อสารสุขภาพ", "health", "bach", "health"]],
@@ -215,7 +220,7 @@ const MAP = {"w":1000,"h":1844,"inset":{"x":560,"y":1165,"w":440,"h":564.3,"src"
   };
   const K = ['nurse', 'health', 'nine'], HASH = {all: 'all', nurse: 'nursing', health: 'health', nine: 'nine'};
   const METRIC = {n: 'ผู้สมัคร', a: 'ตัวจริง', pct: 'อัตราผ่าน'}, LEVEL = {bach: 'ปริญญาตรี', voc: 'ปวส.'};
-  const S = {tab: 'home', fac: 'all', prov: '', metric: 'n', all: false, full: false, sort: ['n', -1], view: 'list', find: '',
+  const S = {tab: 'home', fac: 'all', prov: '', zone: 0, grp: 'p', metric: 'n', all: false, full: false, sort: ['n', -1], view: 'list', find: '',
     band: 'all', seatAll: false, seatOpen: new Set(), cf: 'nurse', by: 'c', lv: '', pg: '', pr: '', colAll: false, colOpen: new Set()};
   const $ = (id) => document.getElementById(id);
   const phone = matchMedia('(max-width:900px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -225,6 +230,10 @@ const MAP = {"w":1000,"h":1844,"inset":{"x":560,"y":1165,"w":440,"h":564.3,"src"
   const projectName = (n) => (['วิชาการ', 'ศิลปะ-วัฒนธรรม', 'กีฬา'].includes(n) ? 'ด้าน' + n : n);
 
   // ---------- ข้อมูล ----------
+  // พื้นที่ที่ดู (loc): '' ทั้งประเทศ, 'z5' เขตสุขภาพที่ 5, หรือชื่อจังหวัด
+  const ZONE = new Map(DATA.provinces.map((p, i) => [p, DATA.zones[i]])), ZL = [...new Set(DATA.zones)].sort((a, b) => a - b), isZ = (l) => /^z\d+$/.test(l), zn = (l) => +l.slice(1);
+  const inLoc = (p, l) => !l || (isZ(l) ? ZONE.get(p) === zn(l) : p === l), zoneKey = () => (S.zone ? 'z' + S.zone : ''), inZone = (z) => DATA.provinces.filter((p) => ZONE.get(p) === z).sort(thai.compare);
+  const locName = (l) => (!l ? 'ทั้งประเทศ' : isZ(l) ? `เขตสุขภาพที่ ${zn(l)}` : l), rowName = (l) => (isZ(l) ? `เขต ${zn(l)}` : l);
   const PV = DATA.provinces, names = [...PV].sort(thai.compare);
   const ROWS = DATA.rows.map(([p, pr, c, a, r, f, g]) => ({p: PV[p], pr: DATA.projects[pr], c: DATA.colleges[c][0], a, r, f, n: a + r + f, pg: DATA.programs[g][0], fac: DATA.programs[g][1], lv: DATA.programs[g][2], f2: DATA.programs[g][3]}));
   const NQ = DATA.nquota.map(([p, c, n, pr]) => ({p: PV[p], c: DATA.colleges[c][0], n, pr: DATA.projects[pr], pg: ROWS.find((x) => x.fac === 'nurse').pg, lv: 'bach'}));
@@ -236,17 +245,18 @@ const MAP = {"w":1000,"h":1844,"inset":{"x":560,"y":1165,"w":440,"h":564.3,"src"
   const match = (x, w) => Object.keys(w).every((k) => !w[k] || x[k] === w[k]);
   // ยอดรายจังหวัดแยกคณะ เก็บไว้ใช้ซ้ำ
   const T = new Map();
-  for (const p of ['', ...PV]) for (const f of ['all', ...K]) T.set(p + '|' + f, tot(ROWS.filter((x) => (!p || x.p === p) && (f === 'all' || x.fac === f))));
+  for (const p of ['', ...ZL.map((z) => 'z' + z), ...PV]) for (const f of ['all', ...K]) T.set(p + '|' + f, tot(ROWS.filter((x) => inLoc(x.p, p) && (f === 'all' || x.fac === f))));
   const at = (p, f) => T.get(p + '|' + f);
   const seatQ = (f, p) => {
-    if (f === 'nurse') return add(NQ.filter((x) => match(x, {p})));
-    if (f === 'nine') return add(Q9.filter((x) => match(x, {p})));
+    if (f === 'nurse') return add(NQ.filter((x) => inLoc(x.p, p)));
+    if (f === 'nine') return add(Q9.filter((x) => inLoc(x.p, p)));
     return p ? null : f === 'health' ? add(HQ) : add(NQ) + add(HQ) + add(Q9); // โควตาสาธารณสุขฯ ไม่แบ่งรายจังหวัด
   };
   // ที่นั่ง 9 หมอ ระดับ จังหวัด+หลักสูตร+วิทยาลัย
   const SEAT = Q9.map((q) => { const t = tot(ROWS.filter((x) => x.fac === 'nine' && x.p === q.p && x.pg === q.pg && x.c === q.c)); return {...q, q: q.n, a: t.a, r: t.r, v: q.n - t.a, fill: Math.max(0, Math.min(q.n - t.a, t.r))}; });
   const roll = (rows) => { const o = {q: 0, a: 0, r: 0, v: 0, fill: 0}; for (const x of rows) for (const k in o) o[k] += x[k]; return o; };
-  const seatOf = (p) => { const m = SEAT.filter((x) => x.p === p), o = roll(m); return {p, ...o, vn: roll(m.filter((x) => x.f2 === 'nurse')).v, vh: roll(m.filter((x) => x.f2 === 'health')).v, share: o.q ? o.a / o.q : null, list: m}; };
+  const seatOf = (p) => { const m = SEAT.filter((x) => inLoc(x.p, p)), o = roll(m); return {p, ...o, vn: roll(m.filter((x) => x.f2 === 'nurse')).v, vh: roll(m.filter((x) => x.f2 === 'health')).v, share: o.q ? o.a / o.q : null, list: m}; };
+  const ZSEATS = ZL.map((z) => seatOf('z' + z)).filter((x) => x.q).sort((a, b) => a.share - b.share);
   const SEATS = PV.map(seatOf).filter((x) => x.q).sort((a, b) => b.v - a.v || a.share - b.share || thai.compare(a.p, b.p));
 
   // ---------- ชิ้นส่วนหน้าจอ ----------
@@ -254,63 +264,76 @@ const MAP = {"w":1000,"h":1844,"inset":{"x":560,"y":1165,"w":440,"h":564.3,"src"
   const w = (a, b) => `style="width:${b ? Math.max(0, (100 * a) / b) : 0}%"`;
   const meter = (a, q) => (q ? `<span class="meter" aria-hidden="true"><i ${w(Math.min(a, q), q)}></i></span>` : '<span class="meter none" aria-hidden="true"></span>');
   const bar = (t, max) => `<span class="bar" aria-hidden="true"><i class="a" ${w(t.a, max)}></i><i class="s" ${w(t.r, max)}></i><i class="x" ${w(t.f, max)}></i></span>`;
-  const seatText = (f, p) => { const t = at(p, f), q = seatQ(f, p); return q ? `ตัวจริง ${num(t.a)} จาก ${num(q)} ที่นั่ง` : q === 0 ? 'ไม่มีโควตาของจังหวัดนี้' : `ตัวจริง ${num(t.a)} คน` + (f === 'health' ? ' (โควตาไม่แบ่งรายจังหวัด)' : ''); };
+  const seatText = (f, p) => { const t = at(p, f), q = seatQ(f, p); return q ? `ตัวจริง ${num(t.a)} จาก ${num(q)} ที่นั่ง` : q === 0 ? `ไม่มีโควตาของ${isZ(p) ? 'เขต' : 'จังหวัด'}นี้` : `ตัวจริง ${num(t.a)} คน` + (f === 'health' ? ' (โควตาไม่แบ่งรายจังหวัด)' : ''); };
   const trio = (t) => `<dl class="trio">${[['a', 'ได้ตัวจริง', t.a], ['s', 'สำรอง', t.r], ['x', 'ไม่ผ่าน', t.f]].map(([c, l, v]) => `<div><dt><i class="${c}" aria-hidden="true"></i>${l}</dt><dd><b>${num(v)}</b> <span>${pct(v, t.n)}</span></dd></div>`).join('')}</dl>`;
   const stack = (t) => `<div class="stack" aria-hidden="true"><i class="a" ${w(t.a, t.n)}></i><i class="s" ${w(t.r, t.n)}></i><i class="x" style="flex:1"></i></div>`;
   const value = (p) => { const t = at(p, S.fac); return S.metric === 'pct' ? (t.n ? (100 * t.a) / t.n : null) : t[S.metric]; };
   const shown = (p) => { const t = at(p, S.fac); return S.metric === 'pct' ? pct(t.a, t.n) : num(t[S.metric]); };
-  const ranked = () => [...PV].sort((a, b) => (value(b) ?? -1) - (value(a) ?? -1) || at(b, S.fac).n - at(a, S.fac).n || thai.compare(a, b));
+  const ranked = (list) => [...list].sort((a, b) => (value(b) ?? -1) - (value(a) ?? -1) || at(b, S.fac).n - at(a, S.fac).n || thai.compare(a, b));
   // วิทยาลัยที่คนจังหวัดนี้สมัคร
   const byCollege = (p, f) => {
     const g = new Map();
-    for (const x of ROWS) if (x.p === p && (f === 'all' || x.fac === f)) { const k = x.fac + '|' + x.c; g.set(k, [...(g.get(k) ?? []), x]); }
+    for (const x of ROWS) if (inLoc(x.p, p) && (f === 'all' || x.fac === f)) { const k = x.fac + '|' + x.c; g.set(k, [...(g.get(k) ?? []), x]); }
     return [...g].map(([k, v]) => ({fac: k.split('|')[0], c: k.split('|')[1], ...tot(v)})).sort((a, b) => b.n - a.n || b.a - a.a);
   };
   const collegeRows = (list) => { const max = Math.max(1, ...list.map((d) => d.n)); return list.map((d, i) => `<button type="button" class="row f-${d.fac}" data-act="college" data-v="${d.fac}|${esc(d.c)}"><span>${i + 1}</span><span>${esc(d.c)}${d.fac === 'nine' ? ' (9 หมอ)' : ''}</span>${bar(d, max)}<b>${num(d.n)}</b></button>`).join(''); };
 
   // ---------- หน้าแรก ----------
   const drawHome = () => {
-    const p = phone.matches ? '' : S.prov, f = S.fac, t = at(p, f), order = ranked(); // บนมือถือ จังหวัดที่เลือกอยู่ในแผ่นด้านล่าง
-    $('scope-name').textContent = p ? (p === 'กรุงเทพมหานคร' ? p : 'จังหวัด' + p) : 'ทั้งประเทศ';
-    $('scope-note').textContent = p ? '' : `${PV.length} จังหวัด`;
+    const p = (!phone.matches && S.prov) || zoneKey(), f = S.fac, t = at(p, f); // บนมือถือ จังหวัดที่เลือกอยู่ในแผ่นด้านล่าง
+    $('scope-name').textContent = p && !isZ(p) && p !== 'กรุงเทพมหานคร' ? 'จังหวัด' + p : locName(p);
+    $('scope-note').textContent = !p ? `${PV.length} จังหวัด` : isZ(p) ? `${inZone(zn(p)).length} จังหวัด` : `เขตสุขภาพที่ ${ZONE.get(p)}`;
+    const up = p && !isZ(p) ? zoneKey() : '';
     $('clear').hidden = !p;
-    $('ph-n').textContent = num(at('', f).n);
+    $('clear').textContent = up ? `กลับไป${locName(up)}` : 'กลับไปดูทั้งประเทศ';
+    $('clear').dataset.act = up ? 'prov' : 'zone';
+    $('clear').dataset.v = '';
+    $('ph-n').textContent = num(t.n);
+    $('ph-w').textContent = p ? rowName(p) : 'ทั้งประเทศ';
     $('cards').innerHTML = ['all', ...K].map((k) => `<button type="button" class="fc f-${k}" data-act="fac" data-v="${k}" aria-pressed="${f === k}"><span class="nm"><span>${phone.matches && F[k].short ? F[k].short : F[k].name}</span>${f === k ? '<i>กำลังดู</i>' : ''}</span><span class="n"><b>${num(at(p, k).n)}</b>ผู้สมัคร</span>${meter(at(p, k).a, seatQ(k, p))}<small>${seatText(k, p)}</small></button>`).join('');
     const panel = $('panel');
     panel.className = 'card f-' + f;
-    let html = `<div class="hd"><h2 id="panel-h" tabindex="-1">${t.n ? `ใบสมัคร ${num(t.n)} ใบ ได้ผลอย่างไร` : 'ยังไม่มีผู้สมัคร'}</h2><span>${p && value(p) != null && t.n ? `${METRIC[S.metric]}${S.metric === 'pct' ? 'สูง' : 'มาก'}เป็นอันดับ ${1 + PV.filter((x) => (value(x) ?? -1) > value(p)).length} จาก ${PV.length} จังหวัด` : F[f].name}</span></div>${stack(t)}${trio(t)}`;
-    if (p) {
-      const s = f === 'all' || f === 'nine' ? seatOf(p) : {v: 0}, list = byCollege(p, f), cut = S.all ? list : list.slice(0, 10);
-      if (s.v > 0) html += gap(s);
+    let html = `${phone.matches && p ? `<div class="sh" style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h2>${locName(p)}</h2><button type="button" class="b sun" data-act="zone" data-v="">ดูทั้งประเทศ</button></div>` : ''}<div class="hd top-hd"><h2 id="panel-h" tabindex="-1">${t.n ? `ใบสมัคร ${num(t.n)} ใบ ได้ผลอย่างไร` : 'ยังไม่มีผู้สมัคร'}</h2><span>${p && value(p) != null && t.n ? rank(p) : F[f].name}</span></div>${stack(t)}${trio(t)}`;
+    const s = p && (f === 'all' || f === 'nine') ? seatOf(p) : {v: 0};
+    if (s.v > 0) html += gap(s);
+    if (p && !isZ(p)) {
+      const list = byCollege(p, f), cut = S.all ? list : list.slice(0, 10);
       html += `<div class="hd rule"><h3>สมัครที่วิทยาลัยไหนบ้าง</h3><span>ผู้สมัคร</span></div><div>${collegeRows(cut) || '<p class="small">ไม่มีผู้สมัครจากจังหวัดนี้</p>'}</div>`;
       if (list.length > 10) html += `<div class="acts"><button type="button" class="b" data-act="more">${S.all ? 'ย่อรายการ' : `แสดงครบ ${list.length} วิทยาลัย`}</button></div>`;
     } else {
-      const hit = order.map((n, i) => [n, i + 1]).filter(([n]) => !S.find || n.includes(S.find)), max = Math.max(1, ...PV.map((n) => at(n, f).n)), cut = S.all || S.find ? hit : hit.slice(0, 14);
-      html += `<div class="hd rule"><h3>${S.find ? 'ผลการค้นหา' : {n: 'จังหวัดที่สมัครมากที่สุด', a: 'จังหวัดที่ได้ตัวจริงมากที่สุด', pct: 'จังหวัดที่อัตราผ่านสูงที่สุด'}[S.metric]}</h3><span>${METRIC[S.metric]}</span></div><div>${cut.map(([n, i]) => `<button type="button" class="row" data-act="prov" data-v="${esc(n)}"><span>${i}</span><span>${esc(n)}</span>${bar(at(n, f), max)}<b>${shown(n)}</b></button>`).join('') || '<p class="small">ไม่พบจังหวัดนี้ ลองพิมพ์แค่บางส่วนของชื่อ</p>'}</div>`;
-      html += `<div class="acts">${S.find ? '' : `<button type="button" class="b" data-act="more">${S.all ? 'ย่อรายการ' : `แสดงครบ ${PV.length} จังหวัด`}</button>`}<button type="button" class="b" data-act="full" aria-expanded="${S.full}">${S.full ? 'ปิดตารางเปรียบเทียบ' : 'เปิดตารางเปรียบเทียบทุกจังหวัด'}</button></div>`;
+      const wantZ = /^เขต/.test(S.find), num0 = (S.find.match(/\d+/) ?? [''])[0], zones = wantZ || (!p && S.grp === 'z' && !S.find), pool = zones ? ZL.map((z) => 'z' + z) : p ? inZone(zn(p)) : PV, seek = S.find && !wantZ ? PV : pool;
+      const hit = ranked(seek).map((n, i) => [n, i + 1]).filter(([n]) => !S.find || (wantZ ? String(zn(n)).startsWith(num0) : n.includes(S.find))), max = Math.max(1, ...seek.map((n) => at(n, f).n)), cut = S.all || S.find || hit.length < 16 ? hit : hit.slice(0, 14);
+      html += `<div class="hd rule"><h3>${S.find ? 'ผลการค้นหา' : p ? `จังหวัดใน${locName(p)}` : (zones ? 'เขต' : 'จังหวัด') + {n: 'ที่สมัครมากที่สุด', a: 'ที่ได้ตัวจริงมากที่สุด', pct: 'ที่อัตราผ่านสูงที่สุด'}[S.metric]}</h3>${p || S.find ? `<span>${METRIC[S.metric]}</span>` : `<div class="seg two" role="group" aria-label="แสดงรายการตาม"><button type="button" data-act="grp" data-v="p" aria-pressed="${!zones}">จังหวัด</button><button type="button" data-act="grp" data-v="z" aria-pressed="${zones}">เขตสุขภาพ</button></div>`}</div><div>${cut.map(([n, i]) => `<button type="button" class="row${isZ(n) ? ' zone' : ''}" data-act="${isZ(n) ? 'zone' : 'prov'}" data-v="${isZ(n) ? zn(n) : esc(n)}"><span>${i}</span><span>${rowName(esc(n))}${isZ(n) ? `<small>${inZone(zn(n)).join(' ')}</small>` : ''}</span>${bar(at(n, f), max)}<b>${shown(n)}</b></button>`).join('') || '<p class="small">ไม่พบจังหวัดนี้ ลองพิมพ์แค่บางส่วนของชื่อ</p>'}</div>`;
+      html += `<div class="acts">${S.find || hit.length < 16 ? '' : `<button type="button" class="b" data-act="more">${S.all ? 'ย่อรายการ' : `แสดงครบ ${PV.length} จังหวัด`}</button>`}<button type="button" class="b" data-act="full" aria-expanded="${S.full}">${S.full ? 'ปิดตารางเปรียบเทียบ' : `เปิดตารางเปรียบเทียบ${zones ? 'ทุกเขต' : p ? 'ในเขตนี้' : 'ทุกจังหวัด'}`}</button>${p ? `<button type="button" class="b" data-act="zonecol">ดูแยกตามวิทยาลัย</button>` : ''}<button type="button" class="b" data-act="save" data-v="full">ดาวน์โหลดตาราง</button></div>`;
     }
     panel.innerHTML = html;
     drawFull();
     drawSheet();
     drawMap();
   };
-  const gap = (s) => `<div class="gap f-nine"><div><b>${phone.matches ? '9 หมอ' : `โครงการ 9 หมอ ของ${esc(s.p)}`} ยังว่าง ${num(s.v)} ที่นั่ง</b><span>${[s.vn > 0 && `พยาบาล ${num(s.vn)}`, s.vh > 0 && `สาธารณสุขฯ ${num(s.vh)}`, s.fill > 0 && `มีตัวสำรองเติมได้ ${num(s.fill)}`].filter(Boolean).join(' · ')}</span></div><button type="button" class="b solid" data-act="seatprov" data-v="${esc(s.p)}">ดูที่นั่งว่าง</button></div>`;
+  const rank = (p) => { const peer = isZ(p) ? ZL.map((z) => 'z' + z) : PV; return `${METRIC[S.metric]}${S.metric === 'pct' ? 'สูง' : 'มาก'}เป็นอันดับ ${1 + peer.filter((x) => (value(x) ?? -1) > value(p)).length} จาก ${peer.length} ${isZ(p) ? 'เขต' : 'จังหวัด'}`; };
+  const gap = (s) => `<div class="gap f-nine"><div><b>${phone.matches ? '9 หมอ' : `โครงการ 9 หมอ ของ${locName(s.p)}`} ยังว่าง ${num(s.v)} ที่นั่ง</b><span>${[s.vn > 0 && `พยาบาล ${num(s.vn)}`, s.vh > 0 && `สาธารณสุขฯ ${num(s.vh)}`, s.fill > 0 && `มีตัวสำรองเติมได้ ${num(s.fill)}`].filter(Boolean).join(' · ')}</span></div><button type="button" class="b solid" data-act="seatprov" data-v="${esc(s.p)}">ดูที่นั่งว่าง</button></div>`;
 
   // ตารางเปรียบเทียบทุกจังหวัด
-  const drawFull = () => {
-    const f = S.fac, box = $('full');
-    box.hidden = !S.full || (!!S.prov && !phone.matches);
-    if (box.hidden) return;
-    const lv = (p, l) => add(ROWS.filter((x) => x.fac === 'health' && x.p === p && x.lv === l));
-    const cols = [['name', 'จังหวัด'], ...(f === 'all' || f === 'nurse' ? [['qn', 'โควตา<br>พยาบาล']] : []), ...(f === 'all' || f === 'nine' ? [['q9', 'โควตา<br>9 หมอ']] : []),
+  const fullData = () => {
+    const f = S.fac, z = zoneKey(), zones = !z && S.grp === 'z';
+    const lv = (p, l) => add(ROWS.filter((x) => x.fac === 'health' && inLoc(x.p, p) && x.lv === l));
+    const cols = [['name', zones ? 'เขตสุขภาพ' : 'จังหวัด'], ...(zones ? [] : [['zone', 'เขต<br>สุขภาพ']]), ...(f === 'all' || f === 'nurse' ? [['qn', 'โควตา<br>พยาบาล']] : []), ...(f === 'all' || f === 'nine' ? [['q9', 'โควตา<br>9 หมอ']] : []),
       ...(f === 'all' ? [['nurse', 'สมัคร<br>พยาบาล'], ['health', 'สมัคร<br>สาธารณสุขฯ'], ['nine', 'สมัคร<br>9 หมอ']] : []), ...(f === 'health' ? [['bach', 'ป.ตรี'], ['voc', 'ปวส.']] : []),
       ['n', f === 'all' ? 'สมัคร<br>รวม' : 'ผู้สมัคร'], ['a', 'ตัวจริง'], ['r', 'สำรอง'], ['f', 'ไม่ผ่าน'], ['pct', 'อัตรา<br>ผ่าน']];
     if (!cols.some((c) => c[0] === S.sort[0])) S.sort = ['n', -1];
     const [k, dir] = S.sort;
-    const data = PV.map((p) => { const t = at(p, f); return {name: p, qn: seatQ('nurse', p), q9: seatQ('nine', p), nurse: at(p, 'nurse').n, health: at(p, 'health').n, nine: at(p, 'nine').n, ...(f === 'health' ? {bach: lv(p, 'bach'), voc: lv(p, 'voc')} : {}), ...t, pct: t.n ? (100 * t.a) / t.n : null}; })
-      .sort((a, b) => (k === 'name' ? dir * thai.compare(a.name, b.name) : (a[k] == null) - (b[k] == null) || dir * (a[k] - b[k]) || b.n - a.n));
+    const data = (zones ? ZL.map((x) => 'z' + x) : z ? inZone(S.zone) : PV).map((p) => { const t = at(p, f); return {key: p, name: isZ(p) ? locName(p) : p, zone: isZ(p) ? zn(p) : ZONE.get(p), qn: seatQ('nurse', p), q9: seatQ('nine', p), nurse: at(p, 'nurse').n, health: at(p, 'health').n, nine: at(p, 'nine').n, ...(f === 'health' ? {bach: lv(p, 'bach'), voc: lv(p, 'voc')} : {}), ...t, pct: t.n ? (100 * t.a) / t.n : null}; })
+      .sort((a, b) => (k === 'name' ? dir * (zones ? a.zone - b.zone : thai.compare(a.name, b.name)) : (a[k] == null) - (b[k] == null) || dir * (a[k] - b[k]) || b.n - a.n));
+    return {f, zones, z, cols, data, k, dir};
+  };
+  const drawFull = () => {
+    const box = $('full');
+    box.hidden = !S.full || (!!S.prov && !phone.matches);
+    if (box.hidden) return;
+    const {f, zones, z, cols, data, k, dir} = fullData();
     box.className = 'card f-' + f;
-    box.innerHTML = `<div class="hd"><h2>เปรียบเทียบทุกจังหวัด</h2><span>กดหัวตารางเพื่อเรียงลำดับ · ${F[f].name}</span></div><div class="scroll"><table style="min-width:${cols.length * 84}px"><thead><tr>${cols.map(([id, l]) => `<th scope="col"${id === k ? ` aria-sort="${dir < 0 ? 'descending' : 'ascending'}"` : ''}><button type="button" data-act="sort" data-v="${id}">${l}</button></th>`).join('')}</tr></thead><tbody id="rows">${data.map((d) => `<tr>${cols.map(([id]) => (id === 'name' ? `<th scope="row"><button type="button" class="go" data-act="prov" data-v="${esc(d.name)}">${esc(d.name)}</button></th>` : `<td>${id === 'pct' ? pct(d.a, d.n) : num(d[id])}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>${f === 'all' || f === 'health' ? '<p class="small">โควตาคณะสาธารณสุขฯ แผนปกติ 983 คน กำหนดตามวิทยาลัยและหลักสูตร ไม่ได้แบ่งตามจังหวัด ดูได้ที่หน้าวิทยาลัยและหลักสูตร</p>'.replace('983', num(add(HQ))) : ''}`;
+    box.innerHTML = `<div class="hd"><h2>เปรียบเทียบ${zones ? 'ทุกเขตสุขภาพ' : z ? 'จังหวัดใน' + locName(z) : 'ทุกจังหวัด'}</h2><span>กดหัวตารางเพื่อเรียงลำดับ · ${F[f].name}</span></div><div class="scroll"><table style="min-width:${cols.length * 84}px"><thead><tr>${cols.map(([id, l]) => `<th scope="col"${id === k ? ` aria-sort="${dir < 0 ? 'descending' : 'ascending'}"` : ''}><button type="button" data-act="sort" data-v="${id}">${l}</button></th>`).join('')}</tr></thead><tbody id="rows">${data.map((d) => `<tr>${cols.map(([id]) => (id === 'name' ? `<th scope="row"><button type="button" class="go" data-act="${zones ? 'zone' : 'prov'}" data-v="${zones ? d.zone : esc(d.name)}">${esc(d.name)}</button></th>` : `<td>${id === 'pct' ? pct(d.a, d.n) : num(d[id])}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>${f === 'all' || f === 'health' ? '<p class="small">โควตาคณะสาธารณสุขฯ แผนปกติ 983 คน กำหนดตามวิทยาลัยและหลักสูตร ไม่ได้แบ่งตามจังหวัด ดูได้ที่หน้าวิทยาลัยและหลักสูตร</p>'.replace('983', num(add(HQ))) : ''}`;
   };
 
   // แผ่นข้อมูลจังหวัดบนมือถือ
@@ -321,7 +344,7 @@ const MAP = {"w":1000,"h":1844,"inset":{"x":560,"y":1165,"w":440,"h":564.3,"src"
     box.hidden = !on;
     if (!on) return;
     const t = at(p, 'all'), s = seatOf(p), list = byCollege(p, 'all');
-    box.innerHTML = `<div class="sh"><h2 id="sheet-h" tabindex="-1">${esc(p)}</h2><button type="button" class="b sun" data-act="prov" data-v="">ปิด</button></div>
+    box.innerHTML = `<div class="sh"><h2 id="sheet-h" tabindex="-1">${esc(p)} <span class="small" style="font-family:var(--text);font-weight:400">เขต ${ZONE.get(p)}</span></h2><button type="button" class="b sun" data-act="prov" data-v="">ปิด</button></div>
 <dl class="trio">${[['ผู้สมัคร', t.n], ['ตัวจริง', t.a], ['สำรอง', t.r]].map(([l, v]) => `<div><dt>${l}</dt><dd><b>${num(v)}</b></dd></div>`).join('')}</dl>
 ${K.map((k) => `<div class="part f-${k}"><span><b>${F[k].name}</b><span>${seatText(k, p).replace(' (โควตาไม่แบ่งรายจังหวัด)', '')}</span></span>${meter(at(p, k).a, seatQ(k, p))}</div>`).join('')}
 ${s.v > 0 ? gap(s) : ''}<h3>สมัครที่วิทยาลัยไหนบ้าง</h3><div>${collegeRows(list) || '<p class="small">ไม่มีผู้สมัครจากจังหวัดนี้</p>'}</div>`;
@@ -384,7 +407,7 @@ ${s.v > 0 ? gap(s) : ''}<h3>สมัครที่วิทยาลัยไ�
     const v = PV.map(value).filter((x) => x > 0).sort((a, b) => a - b), u = S.metric === 'pct' ? '%' : '', ramp = F[S.fac].ramp;
     const cuts = [...new Set([0.2, 0.4, 0.6, 0.8].map((q) => Math.round(v[Math.floor(v.length * q)] ?? 0)))].filter((c) => c > v[0]);
     const tint = cuts.length === 4 ? ramp : ramp.slice(-cuts.length - 1), color = (x) => (x > 0 ? tint[cuts.filter((c) => c <= x).length] : ZERO);
-    shapes.forEach(([e, p]) => { e.style.fill = color(value(p.n)); });
+    shapes.forEach(([e, p]) => { e.style.fill = color(value(p.n)); e.classList.toggle('dim', !!S.zone && ZONE.get(p.n) !== S.zone); });
     const zero = PV.some((p) => !(value(p) > 0)), text = (i) => (!cuts.length ? '1 ขึ้นไป' : i === 0 ? `ต่ำกว่า ${cuts[0]}${u}` : i === cuts.length ? (u && cuts[i - 1] >= 100 ? '100%' : `${cuts[i - 1]}${u} ขึ้นไป`) : cuts[i] - 1 === cuts[i - 1] ? `${cuts[i - 1]}${u}` : `${cuts[i - 1]}–${cuts[i] - 1}${u}`);
     $('legend').innerHTML = (zero ? `<span><i style="background:${ZERO}"></i>${u ? 'ไม่มี' : '0'}</span>` : '') + tint.map((c, i) => `<span><i style="background:${c}"></i>${text(i)}</span>`).join('');
     const p = byName.get(S.prov);
@@ -394,17 +417,21 @@ ${s.v > 0 ? gap(s) : ''}<h3>สมัครที่วิทยาลัยไ�
 
   // ---------- ที่นั่งว่าง ----------
   const BANDS = [['all', 'ทั้งหมด', () => true], ['zero', 'ยังไม่ได้เลย', (x) => x.a === 0], ['low', 'ไม่เกินครึ่ง', (x) => x.a > 0 && x.share <= 0.5], ['mid', 'เกินครึ่งถึง 75%', (x) => x.share > 0.5 && x.share <= 0.75], ['high', 'เกิน 75%', (x) => x.share > 0.75 && x.v > 0], ['full', 'เต็มแล้ว', (x) => x.v <= 0]];
+  let seatList = [], colList = null;
   const drawSeat = () => {
-    const all = roll(SEAT), progs = [...new Set(SEAT.map((x) => x.pg))].map((g) => ({g, ...roll(SEAT.filter((x) => x.pg === g))})).sort((a, b) => a.a / a.q - b.a / b.q);
+    const z = zoneKey(), M = SEAT.filter((x) => inLoc(x.p, z)), here = SEATS.filter((x) => inLoc(x.p, z)), all = roll(M), progs = [...new Set(M.map((x) => x.pg))].map((g) => ({g, ...roll(M.filter((x) => x.pg === g))})).sort((a, b) => a.a / a.q - b.a / b.q);
     // แผนปกติที่ยังว่าง ดูระดับหลักสูตรกับวิทยาลัย
     const key = (x) => x.pg + '|' + x.c, normal = [...new Set([...NQ, ...HQ].map(key))].map((k) => { const [pg, c] = k.split('|'), W = {pg, c}; return {pg, c, v: add([...NQ, ...HQ].filter((x) => match(x, W))) - tot(ROWS.filter((x) => x.fac !== 'nine' && match(x, W))).a}; }).filter((x) => x.v > 0);
-    const list = SEATS.filter(BANDS.find((b) => b[0] === S.band)[2]), cut = S.seatAll ? list : list.slice(0, 14), pin = S.seatPin && !cut.some((x) => x.p === S.seatPin) ? list.filter((x) => x.p === S.seatPin) : [];
+    const list = here.filter(BANDS.find((b) => b[0] === S.band)[2]), cut = S.seatAll ? list : list.slice(0, 14), pin = S.seatPin && !cut.some((x) => x.p === S.seatPin) ? list.filter((x) => x.p === S.seatPin) : [];
     const row = (s) => { const open = S.seatOpen.has(s.p); return `<tr><th scope="row"><button type="button" class="tog" data-act="seat" data-v="${esc(s.p)}" aria-expanded="${open}">${esc(s.p)}</button></th><td class="w"><span class="mix">${meter(s.a, s.q)}<span>${num(s.a)}/${num(s.q)}</span></span></td><td class="in">${num(s.vn)}</td><td class="in">${num(s.vh)}</td><td class="hl" data-l="ว่าง"><b>${num(s.v)}</b></td><td class="in">${num(s.fill)}</td><td class="meta">${pairs([['ว่างพยาบาล', s.vn], ['ว่างสาธารณสุขฯ', s.vh], ...(s.fill ? [['สำรองเติมได้', s.fill]] : [])])}</td></tr>` + (open ? s.list.map((x) => `<tr class="sub"><th scope="row">${esc(x.pg)}<br><small>${esc(x.c)}</small></th><td class="w"><span class="mix">${meter(x.a, x.q)}<span>${num(x.a)}/${num(x.q)}</span></span></td><td class="in">${x.f2 === 'nurse' ? num(x.v) : ''}</td><td class="in">${x.f2 === 'health' ? num(x.v) : ''}</td><td class="hl" data-l="ว่าง">${num(x.v)}</td><td class="in">${num(x.fill)}</td><td class="meta">${x.fill ? `สำรองเติมได้ ${num(x.fill)}` : ''}</td></tr>`).join('') : ''); };
-    $('t-seat').innerHTML = `<div class="seatgrid"><section class="card"><div><h2 class="big" tabindex="-1">โครงการ 9 หมอ<br>ยังว่าง ${num(all.v)} ที่นั่ง</h2><p class="small">ได้ตัวจริง ${num(all.a)} จาก ${num(all.q)} ที่นั่ง</p></div><h3>หลักสูตรไหนว่าง</h3><div class="progs">${progs.map((g) => `<div class="prog"><span><span>${esc(g.g)}</span><span class="nw"><b>ว่าง ${num(g.v)}</b> จาก ${num(g.q)}</span></span>${meter(g.a, g.q)}</div>`).join('')}</div><p class="note">มีตัวสำรองตรงจังหวัด หลักสูตร และวิทยาลัยที่ว่าง เติมได้สูงสุด <b>${num(all.fill)} ที่นั่ง</b></p><p class="small">แผนปกติ${normal.length ? 'ว่าง ' + normal.map((x) => `${num(x.v)} ที่นั่ง คือ ${esc(x.pg)} <span class="nw">${esc(x.c)}</span>`).join(', ') : 'เต็มทุกที่นั่ง'}</p></section>
-<section class="card"><h2>จังหวัดไหนต้องติดตาม</h2><div class="chips" role="group" aria-label="กรองตามสัดส่วนที่ได้">${BANDS.map(([k, l, t]) => `<button type="button" data-act="band" data-v="${k}" aria-pressed="${S.band === k}">${l} <b>${SEATS.filter(t).length}</b></button>`).join('')}</div>
+    $('t-seat').innerHTML = `<div class="seatgrid"><section class="card"><div><h2 class="big" tabindex="-1">โครงการ 9 หมอ${z ? ' ' + rowName(z) : ''}<br>${all.q ? `ยังว่าง ${num(all.v)} ที่นั่ง` : 'ไม่มีโควตา'}</h2><p class="small">${all.q ? `ได้ตัวจริง ${num(all.a)} จาก ${num(all.q)} ที่นั่ง` : ''}</p></div>${z ? '<div><button type="button" class="b sun" data-act="szone" data-v="0">ดูทั้งประเทศ</button></div>' : ''}<h3>หลักสูตรไหนว่าง</h3><div class="progs">${progs.map((g) => `<div class="prog"><span><span>${esc(g.g)}</span><span class="nw"><b>ว่าง ${num(g.v)}</b> จาก ${num(g.q)}</span></span>${meter(g.a, g.q)}</div>`).join('')}</div><p class="note"${all.q ? '' : ' hidden'}>${all.fill ? `มีตัวสำรองตรงจังหวัด หลักสูตร และวิทยาลัยที่ว่าง เติมได้สูงสุด <b>${num(all.fill)} ที่นั่ง</b>` : 'ไม่มีตัวสำรองที่ตรงกับที่นั่งว่างในเขตนี้'}</p><p class="small"${z ? ' hidden' : ''}>แผนปกติ${normal.length ? 'ว่าง ' + normal.map((x) => `${num(x.v)} ที่นั่ง คือ ${esc(x.pg)} <span class="nw">${esc(x.c)}</span>`).join(', ') : 'เต็มทุกที่นั่ง'}</p></section>
+<section class="card"><h2>เขตสุขภาพไหนได้น้อย</h2><p class="small">กดชื่อเขตเพื่อดูเฉพาะเขตนั้นทั้งหน้า</p>
+<table class="fold" id="zones"><thead><tr><th scope="col" style="width:46%">เขตสุขภาพ</th><th scope="col" class="l" style="width:27%">ได้ตัวจริงจากโควตา</th><th scope="col">ได้</th><th scope="col">ว่าง</th><th scope="col">สำรอง<br>เติมได้</th></tr></thead><tbody>${ZSEATS.map((s) => `<tr${s.p === z ? ' aria-current="true"' : ''}><th scope="row"><button type="button" class="go" data-act="szone" data-v="${zn(s.p)}">เขต ${zn(s.p)}</button><span class="mid">${inZone(zn(s.p)).join(' ')}</span></th><td class="w"><span class="mix">${meter(s.a, s.q)}<span>${num(s.a)}/${num(s.q)}</span></span></td><td class="in"><b>${pct(s.a, s.q)}</b></td><td class="hl" data-l="ว่าง"><b>${num(s.v)}</b></td><td class="in">${num(s.fill)}</td><td class="meta">${pairs([['ว่างพยาบาล', s.vn], ['ว่างสาธารณสุขฯ', s.vh], ...(s.fill ? [['สำรองเติมได้', s.fill]] : [])])}</td></tr>`).join('')}</tbody></table></section>
+<section class="card wide" id="seat-prov"><h2>จังหวัดไหนต้องติดตาม${z ? ` ใน${locName(z)}` : ''}</h2><div class="chips" role="group" aria-label="กรองตามสัดส่วนที่ได้">${BANDS.map(([k, l, t]) => `<button type="button" data-act="band" data-v="${k}" aria-pressed="${S.band === k}">${l} <b>${here.filter(t).length}</b></button>`).join('')}</div>
 <p class="small">กดชื่อจังหวัดเพื่อดูว่าว่างหลักสูตรไหน วิทยาลัยไหน</p>
 <table class="fold"><thead><tr><th scope="col" style="width:25%">จังหวัด</th><th scope="col" class="l" style="width:28%">ได้ตัวจริงจากโควตา</th><th scope="col" style="width:11%">ว่าง<br>พยาบาล</th><th scope="col" style="width:16%">ว่าง<br><span class="nw">สาธารณสุขฯ</span></th><th scope="col" style="width:9%">ว่าง<br>รวม</th><th scope="col" style="width:11%">สำรอง<br>เติมได้</th></tr></thead><tbody>${[...pin, ...cut].map(row).join('')}</tbody></table>
-${list.length > 14 ? `<div class="acts"><button type="button" class="b" data-act="seatall">${S.seatAll ? 'ย่อรายการ' : `แสดงครบ ${list.length} จังหวัด`}</button></div>` : ''}</section></div>`;
+${list.length ? '' : '<p>ไม่มีจังหวัดในกลุ่มนี้</p>'}<div class="acts">${list.length > 14 ? `<button type="button" class="b" data-act="seatall">${S.seatAll ? 'ย่อรายการ' : `แสดงครบ ${list.length} จังหวัด`}</button>` : ''}${list.length ? '<button type="button" class="b" data-act="save" data-v="seat">ดาวน์โหลดตาราง</button>' : ''}</div></section></div>`;
+    seatList = list;
   };
 
   // ---------- วิทยาลัยและหลักสูตร ----------
@@ -412,12 +439,12 @@ ${list.length > 14 ? `<div class="acts"><button type="button" class="b" data-act
   // โควตาตามเงื่อนไข: null = เอกสารไม่ได้แยกตามเงื่อนไขนี้
   const quota = (cf, v) => {
     const {pr, p, ...rest} = v;
-    if (cf === 'nurse') return add(NQ.filter((x) => match(x, {...rest, p, pr})));
-    if (cf === 'nine') return pr ? null : add(Q9.filter((x) => match(x, {...rest, p})));
+    if (cf === 'nurse') return add(NQ.filter((x) => inLoc(x.p, p) && match(x, {...rest, pr})));
+    if (cf === 'nine') return pr ? null : add(Q9.filter((x) => inLoc(x.p, p) && match(x, rest)));
     return pr && pooled.has(pr) ? null : add(HQ.filter((x) => match(x, {...rest, pr})));
   };
   const drawCol = () => {
-    const cf = S.cf, base = {p: S.prov, lv: cf === 'health' ? S.lv : '', pg: S.pg, pr: S.pr}, mine = ROWS.filter((x) => x.fac === cf && match(x, base)), wide = cf === 'health' && !!S.prov;
+    const cf = S.cf, L = S.prov || zoneKey(), base = {p: L, lv: cf === 'health' ? S.lv : '', pg: S.pg, pr: S.pr}, mine = ROWS.filter((x) => x.fac === cf && inLoc(x.p, L) && match(x, {...base, p: ''})), wide = cf === 'health' && !!L;
     const DIM = {c: 'วิทยาลัย', pg: 'หลักสูตร', pr: 'โครงการ'}, dims = cf === 'nurse' ? ['c', 'pr'] : ['c', 'pg', 'pr'];
     if (!dims.includes(S.by)) S.by = 'c';
     const by = S.by, inner = by === 'c' ? (cf === 'nurse' ? 'pr' : 'pg') : 'c';
@@ -425,7 +452,8 @@ ${list.length > 14 ? `<div class="acts"><button type="button" class="b" data-act
     const group = (dim, fix) => {
       const keys = new Set(mine.filter((x) => match(x, fix)).map((x) => x[dim]));
       if (!wide) for (const x of QUOTA[cf]) {
-        const want = {...base, ...fix};
+        if (x.p !== undefined && !inLoc(x.p, L)) continue;
+        const want = {...base, ...fix, p: ''};
         if (x.pr == null) { if (want.pr && (cf === 'nine' || !pooled.has(want.pr))) continue; want.pr = ''; } // โควตาที่ไม่ได้แยกตามโครงการ
         if (x[dim] && match(x, want)) keys.add(x[dim]);
       }
@@ -437,16 +465,17 @@ ${list.length > 14 ? `<div class="acts"><button type="button" class="b" data-act
     const row = (d) => { const id = by + '|' + d.k, open = S.colOpen.has(id); return `<tr><th scope="row"><button type="button" class="tog" data-act="colopen" data-v="${esc(id)}" aria-expanded="${open}">${nm(by, d.k)}</button></th>${cells(d)}</tr>` + (open ? group(inner, {[by]: d.k}).map((s) => `<tr class="sub"><th scope="row">${nm(inner, s.k)}</th>${cells(s)}</tr>`).join('') : ''); };
     const opt = (id, label, first, items) => `<label>${label}<select data-sel="${id}"><option value="">${first}</option>${items.map(([v, t]) => `<option value="${esc(v)}"${S[id] === v ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
     const allc = ROWS.filter((x) => x.fac === cf && match(x, {lv: base.lv})), uniq = (k) => [...new Set([...allc.map((x) => x[k]), ...QUOTA[cf].filter((x) => match(x, {lv: base.lv})).map((x) => x[k]).filter(Boolean)])].sort(thai.compare);
+    colList = {list, by, wide, dim: DIM[by], L};
     const box = $('t-col');
     box.className = 'tab f-' + cf;
-    box.innerHTML = `<section class="card"><div class="hd"><h2 class="big" tabindex="-1">${DIM[by]}${!T0.n ? 'ที่มีโควตา ยังไม่มีผู้สมัคร' : rate ? 'ไหนแข่งขันสูง' : 'ไหนมีผู้สมัครมาก'}</h2><span>${S.prov ? 'เฉพาะผู้สมัครจาก' + esc(S.prov) : 'ทั้งประเทศ'}</span></div>
+    box.innerHTML = `<section class="card"><div class="hd"><h2 class="big" tabindex="-1">${DIM[by]}${!T0.n ? 'ที่มีโควตา ยังไม่มีผู้สมัคร' : rate ? 'ไหนแข่งขันสูง' : 'ไหนมีผู้สมัครมาก'}</h2><span>${L ? 'เฉพาะผู้สมัครจาก' + esc(locName(L)) : 'ทั้งประเทศ'}</span></div>
 <div class="chips" role="group" aria-label="เลือกคณะ">${K.map((k) => `<button type="button" class="f-${k}" data-act="cf" data-v="${k}" aria-pressed="${cf === k}">${phone.matches ? F[k].short : F[k].tag}</button>`).join('')}</div>
-<div class="filters">${opt('prov', 'จังหวัด', 'ทั้งประเทศ', names.map((n) => [n, n]))}${cf === 'health' ? opt('lv', 'ระดับ', 'ทุกระดับ', Object.entries(LEVEL)) : ''}${cf === 'nurse' ? '' : opt('pg', 'หลักสูตร', 'ทุกหลักสูตร', uniq('pg').map((n) => [n, n]))}${opt('pr', 'โครงการ', 'ทุกโครงการ', uniq('pr').map((n) => [n, projectName(n)]))}${S.prov || base.lv || S.pg || S.pr ? '<button type="button" class="b sun" data-act="reset">ล้างตัวกรอง</button>' : ''}</div>
+<div class="filters"><label>เขตสุขภาพหรือจังหวัด<select data-sel="prov"><option value="">ทั้งประเทศ</option><optgroup label="เขตสุขภาพ">${ZL.map((z) => `<option value="z${z}"${L === 'z' + z ? ' selected' : ''}>เขตสุขภาพที่ ${z}</option>`).join('')}</optgroup><optgroup label="จังหวัด">${names.map((n) => `<option value="${esc(n)}"${L === n ? ' selected' : ''}>${esc(n)}</option>`).join('')}</optgroup></select></label>${cf === 'health' ? opt('lv', 'ระดับ', 'ทุกระดับ', Object.entries(LEVEL)) : ''}${cf === 'nurse' ? '' : opt('pg', 'หลักสูตร', 'ทุกหลักสูตร', uniq('pg').map((n) => [n, n]))}${opt('pr', 'โครงการ', 'ทุกโครงการ', uniq('pr').map((n) => [n, projectName(n)]))}${L || base.lv || S.pg || S.pr ? '<button type="button" class="b sun" data-act="reset">ล้างตัวกรอง</button>' : ''}</div>
 <p id="col-sum">${pairs([['ผู้สมัคร', T0.n, 1], ...(Q0 == null ? [] : [[`โควตา${wide ? 'ทั้งประเทศ' : ''}`, Q0, 1]]), ['ตัวจริง', T0.a, 1], ['สำรอง', T0.r, 1], ['ไม่ผ่าน', T0.f, 1]])}</p>
 <div class="seg" role="group" aria-label="แยกตาม">${dims.map((k) => `<button type="button" data-act="by" data-v="${k}" aria-pressed="${by === k}">${phone.matches ? '' : 'แยกตาม'}${DIM[k]}</button>`).join('')}</div>
 <p class="small">กดชื่อเพื่อดูแยกตาม${DIM[inner]}${none ? ' · – คือเอกสารไม่ได้แยกโควตาตามโครงการ' : ''}${wide ? ' · โควตาคณะสาธารณสุขฯ ไม่ได้แบ่งตามจังหวัด จึงไม่คิดอัตราแข่งขัน' : ''}</p>
 ${list.length ? `<table class="fold" id="cols"><thead><tr><th scope="col" style="width:26%">${DIM[by]}</th><th scope="col" class="l" style="width:25%">${rate ? 'ผู้สมัครต่อ 1 ที่นั่ง' : 'เข้ม ตัวจริง · อ่อน สำรอง · เทา ไม่ผ่าน'}</th><th scope="col">ผู้สมัคร</th><th scope="col">${ql}</th><th scope="col">ตัวจริง</th><th scope="col">สำรอง</th><th scope="col">ไม่ผ่าน</th></tr></thead><tbody>${cut.map(row).join('')}</tbody></table>` : '<p>ไม่มีผู้สมัครตามเงื่อนไขนี้</p>'}
-${list.length > 14 ? `<div class="acts"><button type="button" class="b" data-act="colall">${S.colAll ? 'ย่อรายการ' : `แสดงครบ ${list.length} ${DIM[by]}`}</button></div>` : ''}
+<div class="acts">${list.length > 14 ? `<button type="button" class="b" data-act="colall">${S.colAll ? 'ย่อรายการ' : `แสดงครบ ${list.length} ${DIM[by]}`}</button>` : ''}${list.length ? '<button type="button" class="b" data-act="save" data-v="col">ดาวน์โหลดตาราง</button>' : ''}</div>
 <p class="small">วพบ. คือวิทยาลัยพยาบาลบรมราชชนนี วพ. คือวิทยาลัยพยาบาล วสส. คือวิทยาลัยการสาธารณสุขสิรินธร วทก. คือวิทยาลัยเทคโนโลยีทางการแพทย์และสาธารณสุข</p></section>`;
   };
 
@@ -463,32 +492,35 @@ ${list.length > 14 ? `<div class="acts"><button type="button" class="b" data-act
     if (S.tab === 'col') drawCol();
     if (plain && !document.contains(a)) [...document.querySelectorAll(plain)].find((e) => e.offsetParent)?.focus({preventScroll: true});
   };
-  const link = () => '#' + (S.tab === 'seat' ? 'seats' : S.tab === 'col' ? 'colleges/' + HASH[S.cf] : HASH[S.fac]) + (S.prov && S.tab !== 'seat' ? '/' + encodeURIComponent(S.prov) : '');
+  const link = () => '#' + (S.tab === 'seat' ? 'seats' : S.tab === 'col' ? 'colleges/' + HASH[S.cf] : HASH[S.fac]) + ((S.tab !== 'seat' && S.prov) || S.zone ? '/' + encodeURIComponent((S.tab !== 'seat' && S.prov) || 'เขต' + S.zone) : '');
   const read = () => {
     let part = [];
     try { part = decodeURIComponent(location.hash.slice(1)).split('/'); } catch { part = location.hash.slice(1).split('/'); }
-    const fac = (h) => Object.keys(HASH).find((k) => HASH[k] === h), prov = (n) => (PV.includes(n) ? n : '');
-    if (part[0] === 'seats') return {tab: 'seat', prov: ''};
-    if (part[0] === 'colleges') return {tab: 'col', cf: K.includes(fac(part[1])) ? fac(part[1]) : 'nurse', prov: prov(part[2])};
-    return {tab: 'home', fac: fac(part[0]) ?? 'all', prov: prov(part[1])};
+    const fac = (h) => Object.keys(HASH).find((k) => HASH[k] === h), place = (n) => { const z = +(/^เขต(\d+)$/.exec(n ?? '')?.[1] ?? 0); return {prov: PV.includes(n) ? n : '', zone: ZL.includes(z) ? z : 0}; };
+    if (part[0] === 'seats') return {tab: 'seat', ...place(part[1])};
+    if (part[0] === 'colleges') return {tab: 'col', cf: K.includes(fac(part[1])) ? fac(part[1]) : 'nurse', ...place(part[2])};
+    return {tab: 'home', fac: fac(part[0]) ?? 'all', ...place(part[1])};
   };
   const slide = (e, block = 'start') => e.scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth', block});
   // เปลี่ยนหน้า คณะ หรือจังหวัด: จำไว้ใน URL เพื่อให้ปุ่มย้อนกลับและการส่งลิงก์ใช้ได้
   function go(change, from) {
     const old = {...S};
     Object.assign(S, change);
+    if (S.prov && S.zone && ZONE.get(S.prov) !== S.zone) S.zone = 0; // จังหวัดอยู่นอกเขตที่เลือก
+    if (S.zone !== old.zone) { S.all = false; S.colAll = false; S.seatAll = false; }
     if (S.prov !== old.prov || S.tab !== old.tab || S.fac !== old.fac || S.cf !== old.cf) { S.all = false; S.colAll = false; }
     if (S.cf !== old.cf) { S.lv = ''; S.pg = ''; S.pr = ''; S.colOpen.clear(); }
-    if (change.prov !== undefined) { S.find = ''; $('q').value = ''; }
+    if (change.prov !== undefined || change.zone !== undefined) { S.find = ''; $('q').value = ''; }
     draw();
     if (link() !== location.hash) { try { history.pushState(null, '', link()); } catch { /* บางที่ห้ามเปลี่ยน URL */ } }
     if (S.tab !== old.tab) { scrollTo(0, 0); if (!document.activeElement?.closest('nav')) $('t-' + S.tab).querySelector('h2[tabindex]')?.focus({preventScroll: true}); return; }
-    if (S.tab !== 'home' || S.prov === old.prov) return;
+    if (S.tab !== 'home' || (S.prov === old.prov && S.zone === old.zone)) return;
     if (phone.matches) {
+      if (S.zone !== old.zone && !S.prov) scrollTo(0, 0);
       if (S.prov) reveal(calm.matches ? 'auto' : 'smooth');
       if (S.prov) $('sheet-h').focus({preventScroll: true});
     } else {
-      if (from !== 'map' && S.prov) $('panel-h').focus({preventScroll: true});
+      if (from !== 'map' && (S.prov || S.zone)) $('panel-h').focus({preventScroll: true});
       if ($('scope-name').getBoundingClientRect().top < 0) slide($('scope-name'), 'center');
     }
   }
@@ -498,35 +530,59 @@ ${list.length > 14 ? `<div class="acts"><button type="button" class="b" data-act
     const b = svg.getBoundingClientRect(), y = b.top + scrollY + (byName.get(S.prov).c[1] / MAP.h) * b.height;
     scrollTo({top: Math.max(0, y - innerHeight * 0.19), behavior});
   }
+  // ---------- ดาวน์โหลดตารางที่กำลังดู ----------
+  let files = null; // เมื่อเปิดใน Claude ต้องบันทึกไฟล์ผ่านตัวช่วยของหน้า
+  try { window.claude?.use?.('downloads')?.then?.((d) => { files = d; }); } catch { /* เปิดเป็นเว็บปกติ */ }
+  const tables = {
+    full: () => { const {cols, data, zones, z} = fullData(); return [zones ? 'เปรียบเทียบเขตสุขภาพ' : 'เปรียบเทียบจังหวัด', F[S.fac].name + (z ? ' ' + locName(z) : ''), [cols.map(([, l]) => l.replace(/^(เขต|อัตรา)<br>/, '$1').replace('<br>', ' ')), ...data.map((d) => cols.map(([k]) => (k === 'pct' ? (d.pct == null ? '' : one(d.pct)) : d[k] ?? '')))]]; },
+    seat: () => ['ที่นั่งว่าง 9 หมอ', locName(zoneKey()), [['เขตสุขภาพ', 'จังหวัด', 'หลักสูตร', 'วิทยาลัย', 'โควตา', 'ตัวจริง', 'สำรอง', 'ว่าง', 'สำรองเติมได้'], ...seatList.flatMap((s) => s.list.map((x) => [ZONE.get(x.p), x.p, x.pg, x.c, x.q, x.a, x.r, x.v, x.fill]))]],
+    col: () => { const {list, by, wide, dim, L} = colList; return ['แยกตาม' + dim, F[S.cf].tag + ' ' + locName(L), [[dim, 'ผู้สมัคร', wide ? 'โควตาทั้งประเทศ' : 'โควตา', 'ตัวจริง', 'สำรอง', 'ไม่ผ่าน', ...(wide ? [] : ['ผู้สมัครต่อ 1 ที่นั่ง'])], ...list.map((d) => [by === 'pr' ? projectName(d.k) : d.k, d.n, d.q ?? '', d.a, d.r, d.f, ...(wide ? [] : [d.x == null ? '' : one(d.x)])])]]; },
+  };
+  const say = (t) => { const e = $('say'); e.textContent = t; e.hidden = false; clearTimeout(say.t); say.t = setTimeout(() => { e.hidden = true; }, 4000); };
+  async function save(kind) {
+    const [what, where, rows] = tables[kind](), cell = (v) => (/[",\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : v);
+    const data = '\ufeff' + [...rows, [], [`ข้อมูล ณ ${DATA.asof} ก่อนตรวจร่างกายและสัมภาษณ์ ${what} ${where}`]].map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n';
+    const filename = `รับสมัครรอบ1-2570 ${what} ${where}.csv`.replace(/[\\/:*?"<>|&#]/g, '');
+    try {
+      if (files) await files.save({filename, data});
+      else {
+        const a = document.createElement('a'), url = URL.createObjectURL(new Blob([data], {type: 'text/csv;charset=utf-8'}));
+        a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000);
+      }
+      say('บันทึกไฟล์แล้ว เปิดด้วย Excel ได้เลย');
+    } catch { say('ยังไม่ได้บันทึกไฟล์ ลองกดอีกครั้ง'); }
+  }
   const flip = (set, v) => (set.has(v) ? set.delete(v) : set.add(v));
   const ACT = {
-    tab: (v) => go(v === 'seat' ? {tab: v, seatPin: ''} : {tab: v}), fac: (v) => go({fac: v}), prov: (v) => go({prov: v, tab: 'home'}),
+    tab: (v) => go(v === 'seat' ? {tab: v, seatPin: ''} : {tab: v}), fac: (v) => go({fac: v}), prov: (v) => go({prov: v, tab: 'home'}), zone: (v) => go({zone: +v || 0, prov: '', tab: 'home'}), grp: (v) => { S.grp = v; S.all = false; S.sort = ['n', -1]; draw(); },
+    szone: (v) => { S.seatPin = ''; S.band = 'all'; const z = +v === S.zone ? 0 : +v; go({zone: z, prov: ''}); if (z) slide($('seat-prov')); }, zonecol: () => go({tab: 'col', ...(S.fac === 'all' ? {} : {cf: S.fac})}), save: (v) => save(v),
     metric: (v) => { S.metric = v; draw(); }, view: (v) => { if (v === 'list' && S.prov) go({view: v, prov: ''}); else { S.view = v; draw(); } },
     more: () => { S.all = !S.all; draw(); }, full: () => { S.full = !S.full; draw(); if (S.full) slide($('full')); },
     sort: (v) => { S.sort = S.sort[0] === v ? [v, -S.sort[1]] : [v, v === 'name' ? 1 : -1]; draw(); },
     college: (v) => { const [cf, c] = v.split('|'); go({tab: 'col', cf, by: 'c', pg: '', pr: '', lv: ''}); S.colOpen = new Set(['c|' + c]); S.colAll = true; draw(); $('t-col').querySelector('h2').focus({preventScroll: true}); },
-    seatprov: (v) => { S.seatOpen = new Set([v]); S.band = 'all'; S.seatAll = false; go({tab: 'seat', seatPin: v}); },
+    seatprov: (v) => { S.seatOpen = new Set(isZ(v) ? [] : [v]); S.band = 'all'; S.seatAll = false; go({tab: 'seat', seatPin: isZ(v) ? '' : v}); },
     band: (v) => { S.band = v; S.seatAll = false; S.seatPin = ''; draw(); }, seat: (v) => { flip(S.seatOpen, v); draw(); }, seatall: () => { S.seatAll = !S.seatAll; draw(); },
     cf: (v) => go({cf: v}), by: (v) => { S.by = v; S.colAll = false; draw(); }, colopen: (v) => { flip(S.colOpen, v); draw(); }, colall: () => { S.colAll = !S.colAll; draw(); },
-    reset: () => { S.lv = S.pg = S.pr = ''; go({prov: ''}); },
+    reset: () => { S.lv = S.pg = S.pr = ''; go({prov: '', zone: 0}); },
   };
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b) ACT[b.dataset.act](b.dataset.v); });
   document.addEventListener('change', (e) => {
     const k = e.target.dataset?.sel;
     if (!k) return;
-    if (k === 'prov') { go({prov: e.target.value}); return; }
+    if (k === 'prov') { const v = e.target.value; go(isZ(v) ? {prov: '', zone: zn(v)} : {prov: v, zone: 0}); return; }
     S[k] = e.target.value;
     if (k === 'lv') { S.pg = ''; S.pr = ''; }
     S.colAll = false;
     draw();
   });
-  $('q').addEventListener('input', (e) => { const v = e.target.value.trim(); if (PV.includes(v)) { go({prov: v}); e.target.blur(); } else { S.find = v; if (phone.matches && v) S.view = 'list'; if (!S.prov || phone.matches) draw(); } });
-  $('q').addEventListener('keydown', (e) => { if (e.key !== 'Enter') return; const v = e.target.value.trim(), hit = v && names.filter((n) => n.includes(v)); if (hit && hit.length) go({prov: hit.find((n) => n.startsWith(v)) ?? hit[0]}); });
+  $('q').addEventListener('input', (e) => { const v = e.target.value.trim(), z = e.inputType !== 'insertText' && /^เขตสุขภาพที่ (\d+)$/.exec(v); if (PV.includes(v)) { go({prov: v}); e.target.blur(); } else if (z && ZL.includes(+z[1])) { ACT.zone(z[1]); e.target.blur(); } else { S.find = v; if (phone.matches && v) S.view = 'list'; if (!S.prov || phone.matches) draw(); } });
+  $('q').addEventListener('keydown', (e) => { if (e.key !== 'Enter') return; const v = e.target.value.trim(), z = /^เขต\D*(\d+)$/.exec(v); if (z && ZL.includes(+z[1])) { ACT.zone(z[1]); return; } const hit = v && names.filter((n) => n.includes(v)); if (hit && hit.length) go({prov: hit.find((n) => n.startsWith(v)) ?? hit[0]}); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sheet').hidden) go({prov: ''}); });
   addEventListener('popstate', () => { Object.assign(S, read(), {all: false, find: ''}); $('q').value = ''; draw(); });
   addEventListener('hashchange', () => { if (link() !== location.hash) { Object.assign(S, read(), {all: false}); draw(); } });
   phone.addEventListener('change', draw);
-  $('names').innerHTML = names.map((n) => `<option value="${esc(n)}">`).join('');
+  $('names').innerHTML = [...names, ...ZL.map((z) => `เขตสุขภาพที่ ${z}`)].map((n) => `<option value="${esc(n)}">`).join('');
+  $('asof').textContent = DATA.asof;
   $('both-n').textContent = num(DATA.both.all);
   Object.assign(S, read());
   const first = S.prov && S.tab === 'home' && phone.matches;
